@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Points &amp; Miles Tools: Pricing and API Access — Monkey Miles</title>
+  <meta name="description" content="A research chart of 29 airline and hotel points-and-miles tools, with published prices and API access. Prices checked Nov 14, 2026.">
+  <style>
+/* ── RESET / PAGE (matches mm-hub.html: transparent so it sits flush in the WordPress iframe) ── */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: #222;
+}
+.mm-page-shell {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+}
+
+/* ── DESIGN TOKENS — Monkey Miles hub palette ── */
+.mm-points-tools {
+  --mm-text: #222;
+  --mm-muted: #666;
+  --mm-border: #e5e5e5;
+  --mm-bg: #ffffff;
+  --mm-soft: #f7f7f7;        /* hub panel gray */
+  --mm-head: #ffffff;        /* hub tables: white header + red underline */
+  --mm-accent: #C8102E;      /* brand red */
+  --mm-accent-2: #a50d26;    /* red hover */
+  --mm-gold: #F5C518;        /* ATH gold */
+  --mm-gold-text: #9a7200;
+  --mm-gold-bg: #FFFBEA;
+  --mm-gold-border: #EAD060;
+  --mm-black: #111;
+  --mm-link: #C8102E;
+  --mm-yes: #1b5e20;         /* hub green pill */
+  --mm-yes-bg: #e8f5e9;
+  --mm-partner: #7a5c00;     /* hub gold pill */
+  --mm-partner-bg: #fff8e1;
+  --mm-no: #888;             /* hub neutral pill */
+  --mm-no-bg: #f0f0f0;
+  --mm-unknown: #999;
+  --mm-unknown-bg: #fafafa;
+  --mm-warn-bg: #fff3e0;     /* hub orange */
+  --mm-warn-border: #e65100;
+  --mm-info-bg: #fdf0f2;     /* hub zach-disc pink */
+  --mm-info-border: #C8102E;
+  --mm-radius: 6px;
+  box-sizing: border-box;
+  color: var(--mm-text);
+  background: var(--mm-soft);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid var(--mm-border);
+  border-radius: 8px;
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.mm-points-tools *,
+.mm-points-tools *::before,
+.mm-points-tools *::after { box-sizing: border-box; }
+
+/* ── HEADER BAR (same as hub .hdr / .logo / .sn / .tg) ── */
+.mm-points-tools .hdr { display: flex; align-items: center; gap: 12px; padding: 12px 18px; background: var(--mm-black); }
+.mm-points-tools .logo { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--mm-accent); background: #333; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+.mm-points-tools .sn { color: #fff; font-size: 17px; font-weight: 700; font-family: Georgia, serif; }
+.mm-points-tools .sn span { color: var(--mm-accent); }
+.mm-points-tools .tg { color: #aaa; font-size: 10px; margin-top: 2px; }
+
+/* ── RED STRIP under header (hub .tab-hint) ── */
+.mm-points-tools .mm-strip { background: var(--mm-accent); padding: 8px 14px; font-size: 11px; color: #fff; font-weight: 600; letter-spacing: .02em; }
+
+/* ── NEWSLETTER BAR (hub .nl-bar) ── */
+.mm-points-tools .nl-bar { display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: var(--mm-black); color: #fff; text-decoration: none; border-bottom: 3px solid var(--mm-accent); }
+.mm-points-tools .nl-bar:hover { background: #1a1a1a; color: #fff; }
+.mm-points-tools .nl-mark { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--mm-accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; line-height: 1; }
+.mm-points-tools .nl-copy { min-width: 0; flex: 1; }
+.mm-points-tools .nl-title { font-family: Georgia, serif; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.mm-points-tools .nl-sub { display: block; font-size: 11px; color: #bbb; margin-top: 2px; line-height: 1.35; }
+.mm-points-tools .nl-cta { flex-shrink: 0; background: var(--mm-accent); color: #fff; font-size: 12px; font-weight: 700; padding: 8px 14px; border-radius: 20px; white-space: nowrap; }
+
+/* ── CONTENT PANEL (hub .panel) ── */
+.mm-points-tools .mm-panel { padding: 18px; background: var(--mm-soft); }
+
+/* ── TYPE ── */
+.mm-points-tools h1,
+.mm-points-tools h2 {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  color: var(--mm-text);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 0 0 0.6rem;
+}
+.mm-points-tools h1 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+.mm-points-tools h1 em { font-style: normal; color: var(--mm-accent); }
+.mm-points-tools h2 {
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--mm-accent);
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--mm-info-bg);   /* hub .st section title */
+  margin: 0 0 12px;
+}
+.mm-points-tools p { margin: 0 0 0.9rem; }
+.mm-points-tools a { color: var(--mm-link); text-decoration: underline; text-underline-offset: 2px; font-weight: 700; }
+.mm-points-tools a:hover { color: var(--mm-accent-2); }
+
+/* ── TIP + DISCLAIMER (hub .zach-disc / .disc) ── */
+.mm-points-tools .zach-disc { font-size: 11px; color: #7a0015; background: var(--mm-info-bg); border-left: 3px solid var(--mm-accent); border-radius: 0 4px 4px 0; padding: 9px 12px; margin: 14px 0; line-height: 1.6; }
+.mm-points-tools .disc { font-size: 10px; color: var(--mm-muted); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--mm-border); line-height: 1.4; }
+
+@media (max-width: 520px) {
+  .mm-points-tools .nl-bar { flex-wrap: wrap; align-items: flex-start; padding: 10px 12px; gap: 8px; }
+  .mm-points-tools .nl-title { font-size: 13px; }
+  .mm-points-tools .nl-copy { flex: 1 1 calc(100% - 42px); }
+  .mm-points-tools .nl-cta { margin-left: 40px; }
+  .mm-points-tools .mm-panel { padding: 14px 12px; }
+}
+.mm-points-tools a:focus-visible,
+.mm-points-tools button:focus-visible,
+.mm-points-tools input:focus-visible,
+.mm-points-tools select:focus-visible {
+  outline: 2px solid var(--mm-accent);
+  outline-offset: 2px;
+}
+.mm-points-tools .mm-lede { color: var(--mm-muted); font-size: 1.02rem; max-width: 72ch; }
+.mm-points-tools .mm-disclosure { font-size: 0.92rem; color: var(--mm-muted); }
+.mm-points-tools .mm-section { margin: 2.1rem 0 0; }
+.mm-points-tools .mm-caption { color: var(--mm-muted); font-size: 0.95rem; margin: -0.4rem 0 1rem; }
+.mm-points-tools .mm-toc {
+  background: var(--mm-soft);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius);
+  padding: 0.9rem 1.1rem 1rem;
+  margin: 1.1rem 0 0;
+}
+.mm-points-tools .mm-toc-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mm-muted);
+  margin: 0 0 0.4rem;
+}
+.mm-points-tools .mm-toc ol {
+  margin: 0;
+  padding: 0 0 0 1.2rem;
+}
+.mm-points-tools .mm-toc li { margin: 0.2rem 0; }
+.mm-points-tools .mm-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+.mm-points-tools .mm-metric {
+  background: var(--mm-soft);
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius);
+  padding: 0.85rem 0.95rem 0.95rem;
+}
+.mm-points-tools .mm-metric-value {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--mm-accent);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.mm-points-tools .mm-metric-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+.mm-points-tools .mm-metric-detail {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--mm-muted);
+  margin-top: 0.2rem;
+}
+.mm-points-tools .mm-callout {
+  border-radius: var(--mm-radius);
+  border: 1px solid var(--mm-border);
+  border-left-width: 4px;
+  padding: 0.85rem 1rem;
+  margin: 0 0 1rem;
+}
+.mm-points-tools .mm-callout p:last-child { margin-bottom: 0; }
+.mm-points-tools .mm-callout-lead { font-weight: 700; margin: 0 0 0.3rem; }
+.mm-points-tools .mm-callout-warn { background: var(--mm-warn-bg); border-left-color: var(--mm-warn-border); }
+.mm-points-tools .mm-callout-info { background: var(--mm-info-bg); border-left-color: var(--mm-info-border); }
+.mm-points-tools .mm-filters {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr auto;
+  gap: 0.75rem 0.9rem;
+  align-items: end;
+  margin: 0 0 0.75rem;
+}
+.mm-points-tools .mm-field { display: flex; flex-direction: column; gap: 0.28rem; min-width: 0; }
+.mm-points-tools .mm-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mm-muted);
+}
+.mm-points-tools .mm-input,
+.mm-points-tools .mm-select {
+  width: 100%;
+  height: 40px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0 0.7rem;
+  background: #fff;
+  color: var(--mm-text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.mm-points-tools .mm-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  height: auto;
+  min-height: 40px;
+}
+.mm-points-tools .mm-segmented button {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid #ddd;
+  background: transparent;
+  color: var(--mm-text);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.45rem 0.7rem;
+  margin: 0;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.mm-points-tools .mm-segmented button:last-child { border-right: 0; }
+.mm-points-tools .mm-segmented button[aria-pressed="true"] {
+  background: var(--mm-accent);
+  color: #fff;
+}
+.mm-points-tools .mm-showing { color: var(--mm-muted); font-size: 0.95rem; margin: 0 0 0.6rem; }
+.mm-points-tools .mm-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius);
+  background: #fff;
+}
+.mm-points-tools table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.mm-points-tools .mm-compare {
+  min-width: 1280px;
+}
+.mm-points-tools caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.mm-points-tools thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--mm-head);
+  text-align: left;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--mm-border);
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+.mm-points-tools .mm-compare thead th:first-child,
+.mm-points-tools .mm-compare tbody td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #fff;
+  min-width: 10.5rem;
+  max-width: 14rem;
+  font-weight: 700;
+}
+.mm-points-tools .mm-compare thead th:first-child { z-index: 3; background: var(--mm-head); }
+.mm-points-tools tbody th {
+  text-align: left;
+  font-weight: 650;
+  width: 11.5rem;
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--mm-border);
+  vertical-align: top;
+  background: var(--mm-soft);
+}
+.mm-points-tools td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--mm-border);
+  vertical-align: top;
+}
+.mm-points-tools tbody tr:last-child td,
+.mm-points-tools tbody tr:last-child th { border-bottom: 0; }
+.mm-points-tools .mm-compare tbody tr:nth-child(even) td { background: #fafafa; }
+.mm-points-tools .mm-compare tbody tr:nth-child(even) td:first-child { background: #fafafa; }
+.mm-points-tools .mm-compare td:nth-child(3),
+.mm-points-tools .mm-compare td:nth-child(4),
+.mm-points-tools .mm-compare td:nth-child(6),
+.mm-points-tools .mm-compare td:nth-child(7),
+.mm-points-tools .mm-compare td:nth-child(8) { min-width: 16rem; }
+.mm-points-tools .mm-static { border: 1px solid var(--mm-border); border-radius: var(--mm-radius); overflow: hidden; }
+.mm-points-tools .mm-static table { min-width: 0; }
+.mm-points-tools .mm-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.mm-points-tools .mm-badge-yes { background: var(--mm-yes-bg); color: var(--mm-yes); }
+.mm-points-tools .mm-badge-partner { background: var(--mm-partner-bg); color: var(--mm-partner); }
+.mm-points-tools .mm-badge-no { background: var(--mm-no-bg); color: var(--mm-no); }
+.mm-points-tools .mm-badge-unknown { background: var(--mm-unknown-bg); color: var(--mm-unknown); border: 1px solid #ddd; }
+.mm-points-tools .mm-empty { text-align: center; color: var(--mm-muted); padding: 1.2rem !important; }
+.mm-points-tools .mm-cards { display: none; }
+.mm-points-tools .mm-link-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+.mm-points-tools .mm-link-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--mm-border);
+  border-radius: var(--mm-radius);
+  padding: 0.85rem 0.95rem;
+  background: var(--mm-soft);
+}
+.mm-points-tools .mm-link-card:hover { border-color: var(--mm-accent); background: #fff; }
+.mm-points-tools .mm-link-card strong { display: block; color: var(--mm-accent); font-size: 0.98rem; text-decoration: none; }
+.mm-points-tools .mm-link-card span { display: block; color: var(--mm-muted); font-size: 0.82rem; margin-top: 0.15rem; }
+.mm-points-tools .mm-scroll-hint {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--mm-muted);
+  margin: 0 0 0.45rem;
+}
+
+@media (max-width: 1100px) {
+  .mm-points-tools .mm-filters { grid-template-columns: 1fr 1fr; }
+  .mm-points-tools .mm-filters .mm-field-search,
+  .mm-points-tools .mm-filters .mm-field-sort { grid-column: 1 / -1; }
+  .mm-points-tools .mm-metrics { grid-template-columns: 1fr 1fr; }
+  .mm-points-tools .mm-link-cards { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 720px) {
+  .mm-points-tools .mm-metrics,
+  .mm-points-tools .mm-filters,
+  .mm-points-tools .mm-link-cards { grid-template-columns: 1fr; }
+  .mm-points-tools .mm-scroll-hint { display: none; }
+  .mm-points-tools .mm-table-wrap { border: 0; background: transparent; overflow: visible; }
+  .mm-points-tools .mm-compare { min-width: 0; display: block; }
+  .mm-points-tools .mm-compare thead { display: none; }
+  .mm-points-tools .mm-compare tbody { display: block; }
+  .mm-points-tools .mm-compare tbody tr {
+    display: block;
+    border: 1px solid var(--mm-border);
+    border-radius: var(--mm-radius);
+    background: #fff;
+    margin: 0 0 0.85rem;
+    padding: 0.35rem 0;
+    overflow: hidden;
+  }
+  .mm-points-tools .mm-compare tbody tr:nth-child(even) td,
+  .mm-points-tools .mm-compare tbody tr:nth-child(even) td:first-child,
+  .mm-points-tools .mm-compare thead th:first-child,
+  .mm-points-tools .mm-compare tbody td:first-child {
+    position: static;
+    background: #fff;
+    max-width: none;
+  }
+  .mm-points-tools .mm-compare tbody td {
+    display: grid;
+    grid-template-columns: 8.2rem 1fr;
+    gap: 0.55rem;
+    width: 100%;
+    min-width: 0 !important;
+    border-bottom: 1px solid var(--mm-border);
+    padding: 0.55rem 0.8rem;
+  }
+  .mm-points-tools .mm-compare tbody tr:last-child td { border-bottom: 1px solid var(--mm-border); }
+  .mm-points-tools .mm-compare tbody td:last-child { border-bottom: 0; }
+  .mm-points-tools .mm-compare tbody td::before {
+    content: attr(data-label);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--mm-muted);
+    padding-top: 0.15rem;
+  }
+  .mm-points-tools .mm-compare tbody td:first-child {
+    font-size: 1.05rem;
+    grid-template-columns: 1fr;
+    background: var(--mm-soft);
+    margin-top: -0.35rem;
+    margin-bottom: 0.15rem;
+  }
+  .mm-points-tools .mm-compare tbody td:first-child::before { display: none; }
+  .mm-points-tools .mm-static { overflow-x: auto; }
+  .mm-points-tools .mm-static table { min-width: 520px; }
+  .mm-points-tools .mm-detail table { min-width: 0; }
+  .mm-points-tools .mm-detail tbody th,
+  .mm-points-tools .mm-detail tbody td { display: block; width: 100%; }
+  .mm-points-tools .mm-detail tbody th { border-bottom: 0; padding-bottom: 0.15rem; }
+  .mm-points-tools .mm-detail tbody td { padding-top: 0.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-points-tools * { transition: none !important; }
+}
+/* ── HUB-MATCHING OVERRIDES ── */
+.mm-points-tools .mm-lede { color: #444; font-size: 14px; }
+.mm-points-tools .mm-disclosure { font-size: 11px; }
+.mm-points-tools .mm-section { margin: 1.75rem 0 0; }
+.mm-points-tools .mm-caption { font-size: 12px; margin: -0.2rem 0 0.8rem; }
+.mm-points-tools .mm-toc { background: #fff; }
+.mm-points-tools .mm-toc-title { font-size: 10px; color: var(--mm-muted); }
+.mm-points-tools .mm-toc li { font-size: 13px; }
+/* stat tiles = hub .sc */
+.mm-points-tools .mm-metric { background: #fff; text-align: center; padding: 10px; }
+.mm-points-tools .mm-metric-value { font-family: Georgia, serif; font-size: 22px; color: var(--mm-accent); }
+.mm-points-tools .mm-metric-label { font-size: 10px; color: var(--mm-muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 2px; }
+.mm-points-tools .mm-metric-detail { font-size: 10px; color: #999; }
+/* callouts = hub .ct / gold ATH banner */
+.mm-points-tools .mm-callout { border: 0; border-left: 3px solid; border-radius: 0 4px 4px 0; padding: 9px 12px; font-size: 12px; line-height: 1.55; }
+.mm-points-tools .mm-callout-warn { background: var(--mm-gold-bg); border-left-color: var(--mm-gold-text); color: #7a5c00; }
+.mm-points-tools .mm-callout-info { background: var(--mm-info-bg); border-left-color: var(--mm-accent); color: #7a0015; }
+.mm-points-tools .mm-callout-lead { font-size: 13px; }
+/* filters = hub inputs + sort buttons */
+.mm-points-tools .mm-label { font-size: 10px; letter-spacing: .06em; }
+.mm-points-tools .mm-input, .mm-points-tools .mm-select { font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #ddd; }
+.mm-points-tools .mm-input:focus, .mm-points-tools .mm-select:focus { outline: 2px solid var(--mm-accent); border-color: transparent; }
+.mm-points-tools .mm-segmented { border: 0; background: transparent; gap: 6px; overflow: visible; }
+.mm-points-tools .mm-segmented button { border: 1.5px solid #ddd; border-radius: 6px; background: #fff; color: #555; font-size: 12px; font-weight: 700; padding: 8px 13px; font-family: Arial, sans-serif; }
+.mm-points-tools .mm-segmented button:last-child { border-right: 1.5px solid #ddd; }
+.mm-points-tools .mm-segmented button:hover { border-color: #888; background: #f0f0f0; }
+.mm-points-tools .mm-segmented button[aria-pressed="true"] { background: var(--mm-accent); border-color: var(--mm-accent); color: #fff; }
+.mm-points-tools .mm-showing, .mm-points-tools .mm-scroll-hint { font-size: 11px; }
+/* tables = hub table */
+.mm-points-tools table { font-size: 12px; }
+.mm-points-tools thead th { font-size: 10px; color: var(--mm-muted); letter-spacing: .06em; border-bottom: 2px solid var(--mm-accent); padding: 8px 11px; }
+.mm-points-tools td, .mm-points-tools tbody th { padding: 8px 11px; }
+.mm-points-tools tbody th { background: #fafafa; font-size: 12px; }
+.mm-points-tools .mm-compare tbody tr:hover td { background: #fdf0f2; }
+.mm-points-tools .mm-compare tbody td:first-child a { color: #222; text-decoration: none; font-family: Georgia, serif; font-size: 13px; }
+.mm-points-tools .mm-compare tbody td:first-child a:hover { color: var(--mm-accent); text-decoration: underline; }
+.mm-points-tools .mm-badge { font-size: 10px; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; }
+.mm-points-tools .mm-badge-unknown { border-color: #e5e5e5; }
+/* source link cards */
+.mm-points-tools .mm-link-card { background: #fff; text-decoration: none; }
+.mm-points-tools .mm-link-card strong { font-family: Georgia, serif; }
+.mm-points-tools .mm-link-card:hover { border-color: var(--mm-accent); }
+.mm-points-tools .mm-link-card span { font-weight: 400; }
+@media (max-width: 720px) {
+  .mm-points-tools .mm-compare tbody td::before { font-size: 10px; }
+  .mm-points-tools .mm-compare tbody td:first-child { background: #fff; border-bottom: 2px solid var(--mm-accent); }
+}
+/* copy-paste prompt box */
+.mm-points-tools .mm-steps { margin: 0 0 1rem; padding-left: 1.3rem; font-size: 13px; }
+.mm-points-tools .mm-steps li { margin: 0.35rem 0; }
+.mm-points-tools code { font-family: Consolas, Menlo, monospace; font-size: 12px; background: #fff; border: 1px solid var(--mm-border); border-radius: 3px; padding: 1px 4px; }
+.mm-points-tools .mm-prompt { border: 1px solid var(--mm-border); border-radius: var(--mm-radius); overflow: hidden; background: #fff; }
+.mm-points-tools .mm-prompt-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; background: var(--mm-black); border-bottom: 3px solid var(--mm-accent); }
+.mm-points-tools .mm-prompt-title { color: #fff; font-family: Georgia, serif; font-size: 14px; font-weight: 700; }
+.mm-points-tools .mm-copy-btn { flex-shrink: 0; background: var(--mm-accent); color: #fff; border: 0; border-radius: 20px; padding: 8px 16px; font: 700 12px Arial, sans-serif; cursor: pointer; }
+.mm-points-tools .mm-copy-btn:hover { background: var(--mm-accent-2); }
+.mm-points-tools .mm-copy-btn.done { background: #2e7d32; }
+.mm-points-tools .mm-prompt-text { margin: 0; padding: 14px; max-height: 420px; overflow: auto; font-family: Consolas, Menlo, monospace; font-size: 12px; line-height: 1.5; color: #222; white-space: pre-wrap; word-break: break-word; background: #fafafa; }
+/* bug fixes: hidden rows stay hidden on mobile; badges and source links lay out cleanly in card view */
+.mm-points-tools [hidden] { display: none !important; }
+@media (max-width: 720px) {
+  .mm-points-tools .mm-compare tbody td > .mm-badge { justify-self: start; }
+  .mm-points-tools .mm-compare tbody td[data-label="Source"] { display: block; }
+  .mm-points-tools .mm-compare tbody td[data-label="Source"]::before { display: block; margin-bottom: 4px; }
+}
+  </style>
+</head>
+<body>
+  <main class="mm-page-shell">
+<div class="mm-points-tools" data-total="29">
+<div class="hdr">
+  <div class="logo">&#x1F412;</div>
+  <div>
+    <div class="sn">Monkey<span>Miles</span> &#8212; Points &amp; Miles Tools</div>
+    <div class="tg">29 tools &#183; Pricing &#183; API access &#183; prices checked Nov 14, 2026</div>
+  </div>
+</div>
+<div class="mm-strip">&#128200; Every airline &amp; hotel points tool, what it costs, and whether you can plug into it</div>
+<a class="nl-bar" href="https://magic.beehiiv.com/v1/b82b40b7-7dcb-4c8b-9ca5-6b52bd1674e7" target="_blank" rel="noopener noreferrer" onclick="return openNl(event)">
+  <span class="nl-mark" aria-hidden="true">&#9993;</span>
+  <span class="nl-copy">
+    <span class="nl-title">Get new tools and deals in your inbox, free</span>
+    <span class="nl-sub">Points, miles, and transfer bonus alerts from Monkey Miles.</span>
+  </span>
+  <span class="nl-cta">Sign up</span>
+</a>
+<div class="mm-panel">
+  <h1>Points &amp; Miles <em>Tools</em>: Pricing and API Access</h1>
+  <p class="mm-lede">A research chart of 29 airline and hotel points-and-miles tools, with published USD (and some GBP) prices and whether each one offers an API key. Figures were read from official pricing, developer, or help pages where possible on Nov 14, 2026. If a price or API could not be read from the vendor, it is marked Not listed or Unknown — nothing here is invented.</p>
+
+  <nav class="mm-toc" aria-label="Table of contents">
+    <div class="mm-toc-title">On this page</div>
+    <ol>
+      <li><a href="#mm-how-to-use-this-chart">How to use this chart</a></li>
+      <li><a href="#mm-comparison-table">Comparison table</a></li>
+      <li><a href="#mm-tool-detail">Tool detail</a></li>
+      <li><a href="#mm-api-snapshot">API snapshot</a></li>
+      <li><a href="#mm-ai-prompt">Copy-paste AI prompt</a></li>
+      <li><a href="#mm-not-found-rebranded-or-skipped">Not found, rebranded, or skipped</a></li>
+      <li><a href="#mm-sources">Sources</a></li>
+    </ol>
+  </nav>
+
+  <section class="mm-section" id="mm-how-to-use-this-chart">
+    <h2>How to use this chart</h2>
+    <div class="mm-metrics">
+      <div class="mm-metric"><span class="mm-metric-value">29</span><span class="mm-metric-label">Tools in the table</span></div>
+      <div class="mm-metric"><span class="mm-metric-value">4</span><span class="mm-metric-label">Public / self-serve API</span><span class="mm-metric-detail">Plus partner-only APIs: 4</span></div>
+      <div class="mm-metric"><span class="mm-metric-value">5</span><span class="mm-metric-label">Rows with a pricing gap</span><span class="mm-metric-detail">Official figure missing or sources conflict</span></div>
+      <div class="mm-metric"><span class="mm-metric-value">Nov 2026</span><span class="mm-metric-label">Prices checked</span><span class="mm-metric-detail">Nov 14, 2026</span></div>
+    </div>
+    <div class="mm-callout mm-callout-warn">
+      <p class="mm-callout-lead">Read this before publishing any of these figures</p>
+      <p>Pricing checked Nov 2026; confirm on each site before publishing. App Store prices, first-year promos, and regional billing can differ from the web prices below. API access is summarized from public developer or pricing pages only. This page is an internal research chart, not a live rate card.</p>
+    </div>
+    <p>Categories can overlap: a tool that searches awards and sends alerts is tagged for both. Google Flights and ITA Matrix are cash-fare baselines, not award engines. Kayak was skipped because it is cash-only. No environment API keys are included anywhere on this page.</p>
+    <p class="mm-disclosure">Where Bilt is mentioned in this chart: Monkey Miles has a Bilt relationship.</p>
+  </section>
+
+  <section class="mm-section" id="mm-comparison-table">
+    <h2>Comparison table</h2>
+    <p class="mm-caption">Filter and sort the 29 tools. Open a source link to verify the current checkout price.</p>
+    <div class="mm-filters">
+      <div class="mm-field mm-field-search">
+        <label class="mm-label" for="mm-search">Search</label>
+        <input class="mm-input" id="mm-search" data-mm-search type="search" placeholder="Tool, program, API, or price" autocomplete="off">
+      </div>
+      <div class="mm-field">
+        <label class="mm-label" for="mm-cat">Category</label>
+        <select class="mm-select" id="mm-cat" data-mm-cat>
+          <option value="All" selected>All</option>
+<option value="Award flights">Award flights</option>
+<option value="Award hotels">Award hotels</option>
+<option value="Tracking">Tracking</option>
+<option value="Alerts">Alerts</option>
+<option value="Cash fares">Cash fares</option>
+        </select>
+      </div>
+      <div class="mm-field">
+        <label class="mm-label" for="mm-api">Public API?</label>
+        <select class="mm-select" id="mm-api" data-mm-api>
+          <option value="All" selected>All</option>
+<option value="Yes">Yes</option>
+<option value="Partner-only">Partner-only</option>
+<option value="No">No</option>
+<option value="Unknown">Unknown</option>
+        </select>
+      </div>
+      <div class="mm-field mm-field-sort">
+        <div class="mm-label" id="mm-sort-label">Sort</div>
+        <div class="mm-segmented" data-mm-sort role="group" aria-labelledby="mm-sort-label">
+          <button type="button" data-sort="Name" aria-pressed="true">Name</button>
+<button type="button" data-sort="Category" aria-pressed="false">Category</button>
+<button type="button" data-sort="API" aria-pressed="false">API</button>
+<button type="button" data-sort="Has a gap" aria-pressed="false">Has a gap</button>
+        </div>
+      </div>
+    </div>
+    <p class="mm-showing" data-mm-showing>Showing 29 of 29.</p>
+    <p class="mm-scroll-hint">Scroll the table sideways to see every column, including programs, notes, and sources. On phones, each tool becomes a card.</p>
+    <div class="mm-table-wrap">
+      <table class="mm-compare">
+        <caption>Comparison of 29 points and miles tools, including free tier, paid pricing, and API access.</caption>
+        <thead>
+          <tr>
+            <th scope='col'>Tool</th><th scope='col'>Category</th><th scope='col'>Free tier?</th><th scope='col'>Paid pricing</th><th scope='col'>Public API?</th><th scope='col'>API details &amp; cost</th><th scope='col'>Programs covered</th><th scope='col'>Notes</th><th scope='col'>Source</th>
+          </tr>
+        </thead>
+        <tbody data-mm-tbody>
+          <tr data-name="Award Travel Finder" data-cats="Award flights|Alerts" data-cat0="Award flights" data-api="Yes" data-gap="1" data-search="award travel finder award flights alerts official consumer pricing (nov 14, 2026): premium $9.99/month, or $79.99/year (shown as $6.67/month, 3 months free). a higher pro plan is described at $199/month for award-booking advisors (multi-passenger search and related tools). official enterprise api page publishes prices: developer $97.00/month for 500 calls; launch $149.00/month for 5,000; partner $499.00/month for 20,000 (display in your own product); scale $1,499.00/month for 100,000. a free evaluation is offered. also exposes mcp for agents. consumer and api coverage were not fully enumerated on the pricing html extracted today; check the product/api docs for the current program list. one of the few vendors with a public commercial api price list.">
+  <td data-label="Tool"><a href="https://awardtravelfinder.com/pricing" target="_blank" rel="noopener noreferrer">Award Travel Finder</a></td>
+  <td data-label="Category">Award flights, Alerts</td>
+  <td data-label="Free tier?">Yes. Official pricing page: Free $0.00 forever, no card needed, with limited agent/search use (the comparison table lists 3 daily searches and 3 active route monitors on Free).</td>
+  <td data-label="Paid pricing">Official consumer pricing (Nov 14, 2026): Premium $9.99/month, or $79.99/year (shown as $6.67/month, 3 months free). A higher Pro plan is described at $199/month for award-booking advisors (multi-passenger search and related tools).</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-yes">Yes</span></td>
+  <td data-label="API details &amp; cost">Official enterprise API page publishes prices: Developer $97.00/month for 500 calls; Launch $149.00/month for 5,000; Partner $499.00/month for 20,000 (display in your own product); Scale $1,499.00/month for 100,000. A free evaluation is offered. Also exposes MCP for agents.</td>
+  <td data-label="Programs covered">Consumer and API coverage were not fully enumerated on the pricing HTML extracted today; check the product/API docs for the current program list.</td>
+  <td data-label="Notes">One of the few vendors with a public commercial API price list.</td>
+  <td data-label="Source"><a href="https://awardtravelfinder.com/pricing" target="_blank" rel="noopener noreferrer">Consumer pricing</a> · <a href="https://awardtravelfinder.com/enterprise-api" target="_blank" rel="noopener noreferrer">Enterprise API &amp; MCP</a></td>
+</tr>
+<tr data-name="AwardFares" data-cats="Award flights|Alerts" data-cat0="Award flights" data-api="No" data-gap="0" data-search="awardfares award flights alerts the live pricing page is javascript-heavy and did not print amounts in the static html. awardfares&#x27; own comparison post (updated sep 22, 2026) lists gold $9.99/month or $99/year (100 live searches/day, 30 live alerts, 100 flex alerts) and diamond $19.99/month or $199/year (unlimited live searches and flex alerts subject to abuse controls, 500 live alerts). a 24-hour paid-feature trial is advertised for eligible new customers. confirm at checkout. no public developer api was found in awardfares&#x27; pricing or public docs reviewed for this chart. awardfares says 17 searchable loyalty programs; use its program directory for the current list. no hotel award search. flights, alerts, journey planner, and seat maps. no hotel product.">
+  <td data-label="Tool"><a href="https://awardfares.com/pricing" target="_blank" rel="noopener noreferrer">AwardFares</a></td>
+  <td data-label="Category">Award flights, Alerts</td>
+  <td data-label="Free tier?">Yes. Basic: limited preview of existing availability for one program, 5 seat-map lookups/month. No live Search, alerts, Journey Planner, or Flight Schedules.</td>
+  <td data-label="Paid pricing">The live pricing page is JavaScript-heavy and did not print amounts in the static HTML. AwardFares&#x27; own comparison post (updated Sep 22, 2026) lists Gold $9.99/month or $99/year (100 live searches/day, 30 Live Alerts, 100 Flex Alerts) and Diamond $19.99/month or $199/year (unlimited live searches and Flex Alerts subject to abuse controls, 500 Live Alerts). A 24-hour paid-feature trial is advertised for eligible new customers. Confirm at checkout.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-no">No</span></td>
+  <td data-label="API details &amp; cost">No public developer API was found in AwardFares&#x27; pricing or public docs reviewed for this chart.</td>
+  <td data-label="Programs covered">AwardFares says 17 searchable loyalty programs; use its program directory for the current list. No hotel award search.</td>
+  <td data-label="Notes">Flights, alerts, journey planner, and seat maps. No hotel product.</td>
+  <td data-label="Source"><a href="https://awardfares.com/pricing" target="_blank" rel="noopener noreferrer">Pricing page</a> · <a href="https://awardfares.com/blog/awardfares-vs-pointsyeah/" target="_blank" rel="noopener noreferrer">AwardFares plan details (Sep 22, 2026)</a></td>
+</tr>
+<tr data-name="AwardLogic" data-cats="Award flights|Alerts" data-cat0="Award flights" data-api="Unknown" data-gap="0" data-search="awardlogic award flights alerts not listed on the official site (homepage has no prices; /pricing returned 403). point hacks, updated oct 7, 2026: day pass us$4.99 (unlimited searches, no alerts) or us$19.99/month (unlimited searches plus flight alert emails). an annual price was not on that official-partner page, so it is not listed here. no public api documentation was found. us, uk, and australian frequent-flyer and bank transfer partners, per point hacks. exact current program list is not on a public pricing page. exists and is active (awardlogic.com). treat the dollar figures as partner-reported until they appear on awardlogic&#x27;s own site.">
+  <td data-label="Tool"><a href="https://awardlogic.com/" target="_blank" rel="noopener noreferrer">AwardLogic</a></td>
+  <td data-label="Category">Award flights, Alerts</td>
+  <td data-label="Free tier?">No ongoing free plan found. Point Hacks (updated Oct 7, 2026, a commercial partner) says there is a 3-day free trial on the monthly plan.</td>
+  <td data-label="Paid pricing">Not listed on the official site (homepage has no prices; /pricing returned 403). Point Hacks, updated Oct 7, 2026: day pass US$4.99 (unlimited searches, no alerts) or US$19.99/month (unlimited searches plus flight alert emails). An annual price was not on that official-partner page, so it is not listed here.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-unknown">Unknown</span></td>
+  <td data-label="API details &amp; cost">No public API documentation was found.</td>
+  <td data-label="Programs covered">US, UK, and Australian frequent-flyer and bank transfer partners, per Point Hacks. Exact current program list is not on a public pricing page.</td>
+  <td data-label="Notes">Exists and is active (awardlogic.com). Treat the dollar figures as partner-reported until they appear on AwardLogic&#x27;s own site.</td>
+  <td data-label="Source"><a href="https://awardlogic.com/" target="_blank" rel="noopener noreferrer">Official site</a> · <a href="https://www.pointhacks.com.au/awardlogic/" target="_blank" rel="noopener noreferrer">Point Hacks (updated Oct 7, 2026)</a></td>
+</tr>
+<tr data-name="AwardSecrets" data-cats="Award flights|Alerts" data-cat0="Award flights" data-api="Yes" data-gap="1" data-search="awardsecrets award flights alerts official pricing page: membership us$9.99/month for unlimited live award searches and up to 5 award-seat alerts, cancel anytime. official api plans: sandbox us$49/month for 1,000 queries (evaluation) and developer us$499/month for 10,000 queries, with no overage charges stated (requests beyond the cap are not fulfilled). award availability and points pricing via the api; the exact consumer program list should be confirmed on the site. unusually transparent api pricing for this category.">
+  <td data-label="Tool"><a href="https://awardsecrets.com/pricing.html" target="_blank" rel="noopener noreferrer">AwardSecrets</a></td>
+  <td data-label="Category">Award flights, Alerts</td>
+  <td data-label="Free tier?">Yes. 10 live award searches, no card needed (Google sign-in).</td>
+  <td data-label="Paid pricing">Official pricing page: Membership US$9.99/month for unlimited live award searches and up to 5 award-seat alerts, cancel anytime.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-yes">Yes</span></td>
+  <td data-label="API details &amp; cost">Official API plans: Sandbox US$49/month for 1,000 queries (evaluation) and Developer US$499/month for 10,000 queries, with no overage charges stated (requests beyond the cap are not fulfilled).</td>
+  <td data-label="Programs covered">Award availability and points pricing via the API; the exact consumer program list should be confirmed on the site.</td>
+  <td data-label="Notes">Unusually transparent API pricing for this category.</td>
+  <td data-label="Source"><a href="https://awardsecrets.com/pricing.html" target="_blank" rel="noopener noreferrer">Official pricing</a></td>
+</tr>
+<tr data-name="AwardTool" data-cats="Award flights|Award hotels|Alerts" data-cat0="Award flights" data-api="Partner-only" data-gap="1" data-search="awardtool award flights award hotels alerts pro: $12.99/month or $109.99/year on awardtool.com (official contact faq and facts page, checked nov 12, 2026). app store prices can differ. pro includes 36-entry live searches, 365-day panorama/calendars, and 100 alerts. documented enterprise apis (real-time search, panorama, hotel, seat map) at awardtool.com/api-docs. an api key is issued after an access request is approved. pricing is usage-based or committed, by quote, and is not published as a public rate card. 26 airline loyalty programs and 4 hotel programs (official facts page, nov 12, 2026). api access can be licensed per program. awardtool says most data comes from travel data providers and airline apis, not crawlers.">
+  <td data-label="Tool"><a href="https://www.awardtool.com/contact" target="_blank" rel="noopener noreferrer">AwardTool</a></td>
+  <td data-label="Category">Award flights, Award hotels, Alerts</td>
+  <td data-label="Free tier?">Yes. Official FAQ: 4-entry real-time searches, multi-city and round-trip, 120 days of route data, 3 award alerts, and flight deals. (A facts page checked Nov 12, 2026 also lists 90-day Panorama and 60-day hotel calendars on free.)</td>
+  <td data-label="Paid pricing">Pro: $12.99/month or $109.99/year on awardtool.com (official contact FAQ and facts page, checked Nov 12, 2026). App Store prices can differ. Pro includes 36-entry live searches, 365-day Panorama/calendars, and 100 alerts.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-partner">Partner-only</span></td>
+  <td data-label="API details &amp; cost">Documented enterprise APIs (real-time search, Panorama, hotel, seat map) at awardtool.com/api-docs. An API key is issued after an access request is approved. Pricing is usage-based or committed, by quote, and is not published as a public rate card.</td>
+  <td data-label="Programs covered">26 airline loyalty programs and 4 hotel programs (official facts page, Nov 12, 2026). API access can be licensed per program.</td>
+  <td data-label="Notes">AwardTool says most data comes from travel data providers and airline APIs, not crawlers.</td>
+  <td data-label="Source"><a href="https://www.awardtool.com/contact" target="_blank" rel="noopener noreferrer">Contact / Pro price FAQ</a> · <a href="https://www.awardtool.com/enterprise-api" target="_blank" rel="noopener noreferrer">Enterprise API</a></td>
+</tr>
+<tr data-name="AwardWallet" data-cats="Tracking" data-cat0="Tracking" data-api="Yes" data-gap="0" data-search="awardwallet tracking awardwallet plus: $49.99 usd per year (official pricing page, nov 14, 2026). unlimited updates, full expiration tracking, auto-refresh, transaction history, elite-status progress, ad-free, up to 10 years of travel history, and personal api access to your loyalty data. several apis, with different access: (1) plus subscribers can access their own loyalty data via api (documented from the pricing page). (2) account access api is oauth2 and provided free of charge. (3) business apis — email parsing, web parsing (600+ programs), credit card bonus, hotel award search, and flight award search — are partner products; pricing is not listed, contact awardwallet. do not confuse the consumer plus api with a bulk award-availability feed. consumer app tracks a very large set of airline, hotel, and other loyalty accounts. business hotel/flight award apis support major programs (lists on the api page did not fully render in the fetch). primarily a tracker. the award-search apis are partner/business products, not a consumer award engine.">
+  <td data-label="Tool"><a href="https://awardwallet.com/pricing" target="_blank" rel="noopener noreferrer">AwardWallet</a></td>
+  <td data-label="Category">Tracking</td>
+  <td data-label="Free tier?">Yes. Account tracking with limits: 2 updates per loyalty account per 24 hours, limited expiration visibility, ads, 1 year of travel history.</td>
+  <td data-label="Paid pricing">AwardWallet Plus: $49.99 USD per year (official pricing page, Nov 14, 2026). Unlimited updates, full expiration tracking, auto-refresh, transaction history, elite-status progress, ad-free, up to 10 years of travel history, and personal API access to your loyalty data.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-yes">Yes</span></td>
+  <td data-label="API details &amp; cost">Several APIs, with different access: (1) Plus subscribers can access their own loyalty data via API (documented from the pricing page). (2) Account Access API is OAuth2 and provided free of charge. (3) Business APIs — Email Parsing, Web Parsing (600+ programs), Credit Card Bonus, Hotel Award Search, and Flight Award Search — are partner products; pricing is not listed, contact AwardWallet. Do not confuse the consumer Plus API with a bulk award-availability feed.</td>
+  <td data-label="Programs covered">Consumer app tracks a very large set of airline, hotel, and other loyalty accounts. Business hotel/flight award APIs support major programs (lists on the API page did not fully render in the fetch).</td>
+  <td data-label="Notes">Primarily a tracker. The award-search APIs are partner/business products, not a consumer award engine.</td>
+  <td data-label="Source"><a href="https://awardwallet.com/pricing" target="_blank" rel="noopener noreferrer">Plus pricing</a> · <a href="https://awardwallet.com/api/main" target="_blank" rel="noopener noreferrer">API overview</a></td>
+</tr>
+<tr data-name="Awayz (by Odynn)" data-cats="Award hotels|Award flights|Alerts" data-cat0="Award hotels" data-api="Unknown" data-gap="0" data-search="awayz (by odynn) award hotels award flights alerts not listed on the official site pages checked (www.awayz.com and /pricing rendered almost no public price text). secondary sources conflict, so no single figure is treated as current: awardwallet&#x27;s hotel-tool comparison lists a $5.99 72-hour trip pass and premium at $14.99/month or $150/year; a june 2024 awardwallet review listed $4.99 / $11.99/month / $99.99/year. confirm on the awayz checkout screen. no public api documentation was found. reviews have listed accor, choice, hilton, ihg, marriott, hyatt, and wyndham, plus a flights beta. confirm current coverage in the product. still operating; branding is now &#x27;awayz by odynn&#x27;. do not publish a price until it is visible on awayz&#x27;s own checkout or pricing page.">
+  <td data-label="Tool"><a href="https://www.awayz.com/" target="_blank" rel="noopener noreferrer">Awayz (by Odynn)</a></td>
+  <td data-label="Category">Award hotels, Award flights, Alerts</td>
+  <td data-label="Free tier?">A free trial is widely described in reviews, but the official homepage/pricing URLs did not print plan limits or prices in the page source on Nov 14, 2026.</td>
+  <td data-label="Paid pricing">Not listed on the official site pages checked (www.awayz.com and /pricing rendered almost no public price text). Secondary sources conflict, so no single figure is treated as current: AwardWallet&#x27;s hotel-tool comparison lists a $5.99 72-hour Trip Pass and Premium at $14.99/month or $150/year; a June 2024 AwardWallet review listed $4.99 / $11.99/month / $99.99/year. Confirm on the Awayz checkout screen.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-unknown">Unknown</span></td>
+  <td data-label="API details &amp; cost">No public API documentation was found.</td>
+  <td data-label="Programs covered">Reviews have listed Accor, Choice, Hilton, IHG, Marriott, Hyatt, and Wyndham, plus a flights beta. Confirm current coverage in the product.</td>
+  <td data-label="Notes">Still operating; branding is now &#x27;Awayz by Odynn&#x27;. Do not publish a price until it is visible on Awayz&#x27;s own checkout or pricing page.</td>
+  <td data-label="Source"><a href="https://www.awayz.com/" target="_blank" rel="noopener noreferrer">Official site</a> · <a href="https://awardwallet.com/hotels/award-search-tool-comparison/" target="_blank" rel="noopener noreferrer">AwardWallet hotel-tool comparison</a></td>
+</tr>
+<tr data-name="CardPointers" data-cats="Tracking" data-cat0="Tracking" data-api="Unknown" data-gap="1" data-search="cardpointers tracking official help center, last updated oct 3, 2026: cardpointers+ is $11.99/month (free trial), $99.99/year (free trial), or $299.99 lifetime (one-time). no public api documentation was found. the paid product is known for syncing issuer offers (amex, chase, bank of america, citi, us bank, wells fargo). us credit-card offers, benefits, and multipliers — not award-seat search. card-offer and perk tracker.">
+  <td data-label="Tool"><a href="https://help.cardpointers.com/article/43-how-much-does-cardpointers-cost" target="_blank" rel="noopener noreferrer">CardPointers</a></td>
+  <td data-label="Category">Tracking</td>
+  <td data-label="Free tier?">Yes. A feature-rich free version is offered.</td>
+  <td data-label="Paid pricing">Official help center, last updated Oct 3, 2026: CardPointers+ is $11.99/month (free trial), $99.99/year (free trial), or $299.99 lifetime (one-time).</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-unknown">Unknown</span></td>
+  <td data-label="API details &amp; cost">No public API documentation was found. The paid product is known for syncing issuer offers (Amex, Chase, Bank of America, Citi, US Bank, Wells Fargo).</td>
+  <td data-label="Programs covered">US credit-card offers, benefits, and multipliers — not award-seat search.</td>
+  <td data-label="Notes">Card-offer and perk tracker.</td>
+  <td data-label="Source"><a href="https://help.cardpointers.com/article/43-how-much-does-cardpointers-cost" target="_blank" rel="noopener noreferrer">Official pricing help (updated Oct 3, 2026)</a></td>
+</tr>
+<tr data-name="Daily Drop Pro" data-cats="Award flights|Award hotels" data-cat0="Award flights" data-api="Unknown" data-gap="0" data-search="daily drop pro award flights award hotels official pages (nov 14, 2026): daily drop pro is normally $149 per year, billed annually. the marketing site was also promoting $99 (black friday / bundle copy, including a $50 saving vs $149). confirm the live checkout price. no public api documentation was found. real-time points search for flights (and hotel points search is marketed on pro). exact program list was not fully extracted from the compare page. deal-alert plus points-search hybrid, not a classic calendar award engine.">
+  <td data-label="Tool"><a href="https://www.dailydrop.com/pro" target="_blank" rel="noopener noreferrer">Daily Drop Pro</a></td>
+  <td data-label="Category">Award flights, Award hotels</td>
+  <td data-label="Free tier?">Yes. Limited plan is $0. Official compare page contrasts Limited with Pro; real-time points search is the Pro headline feature. Exact Limited search caps were not fully itemized in the HTML extracted today.</td>
+  <td data-label="Paid pricing">Official pages (Nov 14, 2026): Daily Drop Pro is normally $149 per year, billed annually. The marketing site was also promoting $99 (Black Friday / bundle copy, including a $50 saving vs $149). Confirm the live checkout price.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-unknown">Unknown</span></td>
+  <td data-label="API details &amp; cost">No public API documentation was found.</td>
+  <td data-label="Programs covered">Real-time points search for flights (and hotel points search is marketed on Pro). Exact program list was not fully extracted from the compare page.</td>
+  <td data-label="Notes">Deal-alert plus points-search hybrid, not a classic calendar award engine.</td>
+  <td data-label="Source"><a href="https://www.dailydrop.com/pro" target="_blank" rel="noopener noreferrer">Pro marketing page</a> · <a href="https://www.dailydrop.com/pro/compare" target="_blank" rel="noopener noreferrer">Plan compare</a></td>
+</tr>
+<tr data-name="ExpertFlyer" data-cats="Alerts|Award flights" data-cat0="Alerts" data-api="No" data-gap="1" data-search="expertflyer alerts award flights from the official subscription page plan objects (nov 14, 2026): basic $6.99/mo or $71.88/year ($5.99/mo billed annually), 50 alerts, 250 queries/month, 5-day trial. premium $12.99/mo or $131.88/year ($10.99/mo billed annually), 250 alerts, unlimited queries, 5-day trial. elite is annual only: $239.88/year ($19.99/mo billed annually), no trial; adds expanded american systemwide upgrade search. no public developer api or key product was found on the official site. airline award/upgrade space, seat maps (now with aerolopa visuals), fare pricing, and schedule/aircraft alerts. especially used for aa swus on elite. prices rose in march 2026 when the elite tier was added. elite is annual-only on the official plan list.">
+  <td data-label="Tool"><a href="https://www.expertflyer.com/subscription" target="_blank" rel="noopener noreferrer">ExpertFlyer</a></td>
+  <td data-label="Category">Alerts, Award flights</td>
+  <td data-label="Free tier?">Yes. Official plan data: $0, basic seat maps and seat alerts, 1 alert at a time.</td>
+  <td data-label="Paid pricing">From the official subscription page plan objects (Nov 14, 2026): Basic $6.99/mo or $71.88/year ($5.99/mo billed annually), 50 alerts, 250 queries/month, 5-day trial. Premium $12.99/mo or $131.88/year ($10.99/mo billed annually), 250 alerts, unlimited queries, 5-day trial. Elite is annual only: $239.88/year ($19.99/mo billed annually), no trial; adds expanded American Systemwide Upgrade search.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-no">No</span></td>
+  <td data-label="API details &amp; cost">No public developer API or key product was found on the official site.</td>
+  <td data-label="Programs covered">Airline award/upgrade space, seat maps (now with AeroLOPA visuals), fare pricing, and schedule/aircraft alerts. Especially used for AA SWUs on Elite.</td>
+  <td data-label="Notes">Prices rose in March 2026 when the Elite tier was added. Elite is annual-only on the official plan list.</td>
+  <td data-label="Source"><a href="https://www.expertflyer.com/subscription" target="_blank" rel="noopener noreferrer">Official pricing</a></td>
+</tr>
+<tr data-name="Going (formerly Scott&#x27;s Cheap Flights)" data-cats="Alerts" data-cat0="Alerts" data-api="No" data-gap="1" data-search="going (formerly scott&#x27;s cheap flights) alerts official elite page (nov 14, 2026): premium $49/year billed annually (shown as $4.08/mo; first-year promo $44). elite $199/year billed annually (shown as $16.58/mo; first-year promo $179). elite includes everything in premium plus premium economy, business, and first-class cash and points deals. no public api was found. email/app deal alerts only. cash and points-and-miles deals across fare classes on elite; not a multi-program award calendar search. rebrand: this is the current name of scott&#x27;s cheap flights. standard prices are $49 and $199; the lower first-year figures are promotions shown on the page today.">
+  <td data-label="Tool"><a href="https://www.going.com/elite" target="_blank" rel="noopener noreferrer">Going (formerly Scott&#x27;s Cheap Flights)</a></td>
+  <td data-label="Category">Alerts</td>
+  <td data-label="Free tier?">Yes. Limited: a sample of deals, focused on continental US, no credit card needed.</td>
+  <td data-label="Paid pricing">Official Elite page (Nov 14, 2026): Premium $49/year billed annually (shown as $4.08/mo; first-year promo $44). Elite $199/year billed annually (shown as $16.58/mo; first-year promo $179). Elite includes everything in Premium plus premium economy, business, and first-class cash and points deals.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-no">No</span></td>
+  <td data-label="API details &amp; cost">No public API was found. Email/app deal alerts only.</td>
+  <td data-label="Programs covered">Cash and points-and-miles deals across fare classes on Elite; not a multi-program award calendar search.</td>
+  <td data-label="Notes">Rebrand: this is the current name of Scott&#x27;s Cheap Flights. Standard prices are $49 and $199; the lower first-year figures are promotions shown on the page today.</td>
+  <td data-label="Source"><a href="https://www.going.com/elite" target="_blank" rel="noopener noreferrer">Going Elite / plan compare</a></td>
+</tr>
+<tr data-name="Google Flights" data-cats="Cash fares" data-cat0="Cash fares" data-api="No" data-gap="1" data-search="google flights cash fares none for the consumer tool. there is no official public google flights api. third-party scraping apis exist but are unofficial and are not a google product. cash airfares worldwide. not an award-search engine, though some extensions (see points path) layer points on top. included as the cash baseline for comparing award prices, not as a miles tool.">
+  <td data-label="Tool"><a href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer">Google Flights</a></td>
+  <td data-label="Category">Cash fares</td>
+  <td data-label="Free tier?">Yes. Full cash-fare search and price tracking at no charge.</td>
+  <td data-label="Paid pricing">None for the consumer tool.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-no">No</span></td>
+  <td data-label="API details &amp; cost">There is no official public Google Flights API. Third-party scraping APIs exist but are unofficial and are not a Google product.</td>
+  <td data-label="Programs covered">Cash airfares worldwide. Not an award-search engine, though some extensions (see Points Path) layer points on top.</td>
+  <td data-label="Notes">Included as the cash baseline for comparing award prices, not as a miles tool.</td>
+  <td data-label="Source"><a href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer">Google Flights</a></td>
+</tr>
+<tr data-name="ITA Matrix" data-cats="Cash fares" data-cat0="Cash fares" data-api="No" data-gap="1" data-search="ita matrix cash fares no consumer subscription is listed on the public matrix site. no official public api or published api price list was found. it is a google/ita fare-shopping tool, not a licensed award-data feed. cash fares and advanced fare-routing, not award inventory. power-user cash fare tool. still the classic baseline alongside google flights.">
+  <td data-label="Tool"><a href="https://matrix.itasoftware.com/" target="_blank" rel="noopener noreferrer">ITA Matrix</a></td>
+  <td data-label="Category">Cash fares</td>
+  <td data-label="Free tier?">Yes. The public Matrix search tool is free to use.</td>
+  <td data-label="Paid pricing">No consumer subscription is listed on the public Matrix site.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-no">No</span></td>
+  <td data-label="API details &amp; cost">No official public API or published API price list was found. It is a Google/ITA fare-shopping tool, not a licensed award-data feed.</td>
+  <td data-label="Programs covered">Cash fares and advanced fare-routing, not award inventory.</td>
+  <td data-label="Notes">Power-user cash fare tool. Still the classic baseline alongside Google Flights.</td>
+  <td data-label="Source"><a href="https://matrix.itasoftware.com/" target="_blank" rel="noopener noreferrer">ITA Matrix</a></td>
+</tr>
+<tr data-name="Kudos" data-cats="Tracking" data-cat0="Tracking" data-api="Unknown" data-gap="0" data-search="kudos tracking exact dollar amounts were not listed on the official pricing or premium help pages that could be read on nov 14, 2026 (the pricing url is a js app and did not print prices). official help says premium is an annual plan or a one-time lifetime plan, and directs readers to joinkudos.com for current lifetime pricing. do not invent a number. no public api documentation was found. 3,000+ credit cards, card-linked offers, and boost partners — not airline award search. confirm current premium and lifetime prices in the kudos app or on joinkudos.com before publishing.">
+  <td data-label="Tool"><a href="https://support.joinkudos.com/en/articles/13124890-what-is-kudos-premium" target="_blank" rel="noopener noreferrer">Kudos</a></td>
+  <td data-label="Category">Tracking</td>
+  <td data-label="Free tier?">Yes. Official help: core features stay free, including best-card recommendations at 2+ million stores, Boost cash back, autofill, and card management.</td>
+  <td data-label="Paid pricing">Exact dollar amounts were not listed on the official pricing or Premium help pages that could be read on Nov 14, 2026 (the pricing URL is a JS app and did not print prices). Official help says Premium is an annual plan or a one-time Lifetime plan, and directs readers to joinkudos.com for current Lifetime pricing. Do not invent a number.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-unknown">Unknown</span></td>
+  <td data-label="API details &amp; cost">No public API documentation was found.</td>
+  <td data-label="Programs covered">3,000+ credit cards, card-linked offers, and Boost partners — not airline award search.</td>
+  <td data-label="Notes">Confirm current Premium and Lifetime prices in the Kudos app or on joinkudos.com before publishing.</td>
+  <td data-label="Source"><a href="https://support.joinkudos.com/en/articles/13124890-what-is-kudos-premium" target="_blank" rel="noopener noreferrer">What is Kudos Premium?</a> · <a href="https://www.joinkudos.com/pricing" target="_blank" rel="noopener noreferrer">Pricing URL (prices did not render)</a></td>
+</tr>
+<tr data-name="MaxMyPoint" data-cats="Award hotels|Alerts" data-cat0="Award hotels" data-api="No" data-gap="1" data-search="maxmypoint award hotels alerts official pricing page (nov 14, 2026): gold $3.99/month or $39.99/year (was $47.88). platinum $7.99/month or $79.99/year (was $95.88). gold: 10 alerts, 20 detail views/day, 24 refreshes/day. platinum: 25 alerts, 50 views/day, 60 refreshes/day, plus any day and holiday alerts. 3-day full refund. no public developer api or business/api pricing tier was found. major hotel loyalty programs (marriott, hilton, hyatt, ihg, and others typically supported; confirm the current list in-product). a standard hotel-award calendar and alert tool.">
+  <td data-label="Tool"><a href="https://newui.maxmypoint.com/pricing" target="_blank" rel="noopener noreferrer">MaxMyPoint</a></td>
+  <td data-label="Category">Award hotels, Alerts</td>
+  <td data-label="Free tier?">Yes. Member / Free tier: 1 total alert, 10 hotel-detail views/day, 12 calendar refreshes/day.</td>
+  <td data-label="Paid pricing">Official pricing page (Nov 14, 2026): Gold $3.99/month or $39.99/year (was $47.88). Platinum $7.99/month or $79.99/year (was $95.88). Gold: 10 alerts, 20 detail views/day, 24 refreshes/day. Platinum: 25 alerts, 50 views/day, 60 refreshes/day, plus Any Day and Holiday alerts. 3-day full refund.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-no">No</span></td>
+  <td data-label="API details &amp; cost">No public developer API or business/API pricing tier was found.</td>
+  <td data-label="Programs covered">Major hotel loyalty programs (Marriott, Hilton, Hyatt, IHG, and others typically supported; confirm the current list in-product).</td>
+  <td data-label="Notes">A standard hotel-award calendar and alert tool.</td>
+  <td data-label="Source"><a href="https://newui.maxmypoint.com/pricing" target="_blank" rel="noopener noreferrer">Official pricing</a></td>
+</tr>
+<tr data-name="MaxRewards" data-cats="Tracking" data-cat0="Tracking" data-api="Unknown" data-gap="0" data-search="maxrewards tracking official help article dated nov 4, 2025 (confirm, because it is older than this check): gold starts at $9/month, billed annually ($108/year), sliding-scale. platinum starts at $20/month, billed annually ($240/year), sliding-scale from $20–$30/month. gold adds offer activation, bonus/benefit trackers; platinum adds business-spend and receipt tools. no public api documentation was found. us credit-card issuers and offers, not airline award inventory. price source is a nov 4, 2025 help article. re-check in the app or on maxrewards.com before publishing a 2026 price.">
+  <td data-label="Tool"><a href="https://help.maxrewards.com/en/articles/12747576-what-are-the-maxrewards-subscription-tiers" target="_blank" rel="noopener noreferrer">MaxRewards</a></td>
+  <td data-label="Category">Tracking</td>
+  <td data-label="Free tier?">Yes. Bronze is completely free: balances, bills, credit scores, transactions, and best-card recommendations.</td>
+  <td data-label="Paid pricing">Official help article dated Nov 4, 2025 (confirm, because it is older than this check): Gold starts at $9/month, billed annually ($108/year), sliding-scale. Platinum starts at $20/month, billed annually ($240/year), sliding-scale from $20–$30/month. Gold adds offer activation, bonus/benefit trackers; Platinum adds business-spend and receipt tools.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-unknown">Unknown</span></td>
+  <td data-label="API details &amp; cost">No public API documentation was found.</td>
+  <td data-label="Programs covered">US credit-card issuers and offers, not airline award inventory.</td>
+  <td data-label="Notes">Price source is a Nov 4, 2025 help article. Re-check in the app or on maxrewards.com before publishing a 2026 price.</td>
+  <td data-label="Source"><a href="https://help.maxrewards.com/en/articles/12747576-what-are-the-maxrewards-subscription-tiers" target="_blank" rel="noopener noreferrer">Subscription tiers (dated Nov 4, 2025)</a></td>
+</tr>
+<tr data-name="point.me" data-cats="Award flights|Alerts" data-cat0="Award flights" data-api="No" data-gap="1" data-search="point.me award flights alerts official help and our-services page: standard $19.99/month or $129/year (list $239; 1 alert on monthly, 3 on annual). premium $260/year (list $559.88; 5 alerts), plus a points strategy consultation, $100 concierge credit, and 10% off concierge. concierge booking starts at $200 per passenger. no public award-data api or self-serve key was found. point.me markets a hosted gateway / white-label product for banks and loyalty programs; that is a product, not a published data feed, and its price is not public. our-services page refers to 30+ loyalty programs. paid plans emphasize step-by-step booking instructions, not just raw availability.">
+  <td data-label="Tool"><a href="https://www.point.me/our-services" target="_blank" rel="noopener noreferrer">point.me</a></td>
+  <td data-label="Category">Award flights, Alerts</td>
+  <td data-label="Free tier?">Yes. Official help: Basic is $0/month, with Explore plus limited Search. Reviewers commonly describe a 60-day window and 15 results per search; confirm current free caps on the plans page.</td>
+  <td data-label="Paid pricing">Official help and our-services page: Standard $19.99/month or $129/year (list $239; 1 alert on monthly, 3 on annual). Premium $260/year (list $559.88; 5 alerts), plus a points strategy consultation, $100 concierge credit, and 10% off concierge. Concierge booking starts at $200 per passenger.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-no">No</span></td>
+  <td data-label="API details &amp; cost">No public award-data API or self-serve key was found. point.me markets a hosted Gateway / white-label product for banks and loyalty programs; that is a product, not a published data feed, and its price is not public.</td>
+  <td data-label="Programs covered">our-services page refers to 30+ loyalty programs.</td>
+  <td data-label="Notes">Paid plans emphasize step-by-step booking instructions, not just raw availability.</td>
+  <td data-label="Source"><a href="https://www.point.me/our-services" target="_blank" rel="noopener noreferrer">Plans and pricing</a> · <a href="https://connect.point.me/help/what-are-the-differences-betweem-the-subscription-plans" target="_blank" rel="noopener noreferrer">Plan comparison help</a></td>
+</tr>
+<tr data-name="Pointhound" data-cats="Award flights|Alerts" data-cat0="Award flights" data-api="No" data-gap="1" data-search="pointhound award flights alerts official homepage (nov 14, 2026): premium deals digest $99/year, shown as $79 with code launch20 ($20 off the first year). 7-day free trial, billed annually. premium adds business/first deals, up to 3 origin airports, a 365-day window, up to 20 flight alerts, and digest controls. concierge booking: $150 first passenger, $100 each additional. no official public api was found. faq says search covers about 150 airlines, with jetblue and southwest still coming. about 150 airlines, plus major transferable-point programs (chase, amex, capital one, and others). the paid product is the personalized digest and alerts, not the search tool itself.">
+  <td data-label="Tool"><a href="https://www.pointhound.com/" target="_blank" rel="noopener noreferrer">Pointhound</a></td>
+  <td data-label="Category">Award flights, Alerts</td>
+  <td data-label="Free tier?">Yes. Official FAQ and homepage: all search tools and booking instructions, including all cabin classes, are free. Basic deal digest is free (4–8 emails/week, one airport, economy, shorter travel window).</td>
+  <td data-label="Paid pricing">Official homepage (Nov 14, 2026): Premium Deals Digest $99/year, shown as $79 with code LAUNCH20 ($20 off the first year). 7-day free trial, billed annually. Premium adds business/first deals, up to 3 origin airports, a 365-day window, up to 20 flight alerts, and digest controls. Concierge booking: $150 first passenger, $100 each additional.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-no">No</span></td>
+  <td data-label="API details &amp; cost">No official public API was found. FAQ says search covers about 150 airlines, with JetBlue and Southwest still coming.</td>
+  <td data-label="Programs covered">About 150 airlines, plus major transferable-point programs (Chase, Amex, Capital One, and others).</td>
+  <td data-label="Notes">The paid product is the personalized digest and alerts, not the search tool itself.</td>
+  <td data-label="Source"><a href="https://www.pointhound.com/" target="_blank" rel="noopener noreferrer">Homepage (Premium price)</a> · <a href="https://www.pointhound.com/faq" target="_blank" rel="noopener noreferrer">FAQ</a></td>
+</tr>
+<tr data-name="Points Path" data-cats="Award flights" data-cat0="Award flights" data-api="Unknown" data-gap="0" data-search="points path award flights not listed from an official page that actually rendered amounts today. third-party articles in 2026 have cited pro at $9.99/month or $99.99/year; those figures are unverified here. confirm on https://pointspath.com/pricing or in the extension/checkout. no public api documentation was found. the product is a google flights-based award search layer / extension, not a standalone data api. secondary coverage has described a large set of airline programs inside google flights; the official count was not readable today. leave prices off any public chart until the official pricing page is read in a browser.">
+  <td data-label="Tool"><a href="https://pointspath.com/pricing" target="_blank" rel="noopener noreferrer">Points Path</a></td>
+  <td data-label="Category">Award flights</td>
+  <td data-label="Free tier?">A free vs paid comparison exists on pointspath.com/pricing, but the page is JavaScript-rendered and did not return plan limits or prices to a static or markdown fetch on Nov 14, 2026.</td>
+  <td data-label="Paid pricing">Not listed from an official page that actually rendered amounts today. Third-party articles in 2026 have cited Pro at $9.99/month or $99.99/year; those figures are unverified here. Confirm on https://pointspath.com/pricing or in the extension/checkout.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-unknown">Unknown</span></td>
+  <td data-label="API details &amp; cost">No public API documentation was found. The product is a Google Flights-based award search layer / extension, not a standalone data API.</td>
+  <td data-label="Programs covered">Secondary coverage has described a large set of airline programs inside Google Flights; the official count was not readable today.</td>
+  <td data-label="Notes">Leave prices off any public chart until the official pricing page is read in a browser.</td>
+  <td data-label="Source"><a href="https://pointspath.com/pricing" target="_blank" rel="noopener noreferrer">Official pricing page</a></td>
+</tr>
+<tr data-name="PointsYeah" data-cats="Award flights|Award hotels|Tracking|Alerts" data-cat0="Award flights" data-api="Yes" data-gap="0" data-search="pointsyeah award flights award hotels tracking alerts web premium: $19.99/month (official premium article, aug 11, 2026). annual web price was not printed on that article. awardfares, citing public pointsyeah material (updated sep 22, 2026), lists $119.95/year on the web. us app store (checked nov 14, 2026): $24.99/month or $149.00/year. confirm the current checkout price; promotions appear often (the article mentioned code bf40). official developer docs: premium members can create an api key from the account profile. up to 1,000 calls/day. flight and hotel endpoints. auth is an api key in a request header. usage terms should be checked before any integration. api cost is not sold separately from premium. developer docs say 40+ airline and hotel loyalty programs; consumer materials also say 20+ airlines and 10+ hotels. confirm the live program list. strong free live-search tier. covers flights, hotels, wallet, and alerts in one product.">
+  <td data-label="Tool"><a href="https://www.pointsyeah.com/insider/product/premium" target="_blank" rel="noopener noreferrer">PointsYeah</a></td>
+  <td data-label="Category">Award flights, Award hotels, Tracking, Alerts</td>
+  <td data-label="Free tier?">Yes. Unlimited Live Search with tighter limits (up to 4 days, 1 origin and 1 destination), hotel Live Search, Daydream Explorer, 4 flight and 4 hotel alerts, unlimited Explorer Alerts, live seat maps, manual wallet.</td>
+  <td data-label="Paid pricing">Web Premium: $19.99/month (official Premium article, Aug 11, 2026). Annual web price was not printed on that article. AwardFares, citing public PointsYeah material (updated Sep 22, 2026), lists $119.95/year on the web. US App Store (checked Nov 14, 2026): $24.99/month or $149.00/year. Confirm the current checkout price; promotions appear often (the article mentioned code BF40).</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-yes">Yes</span></td>
+  <td data-label="API details &amp; cost">Official developer docs: Premium members can create an API key from the account profile. Up to 1,000 calls/day. Flight and hotel endpoints. Auth is an API key in a request header. Usage terms should be checked before any integration. API cost is not sold separately from Premium.</td>
+  <td data-label="Programs covered">Developer docs say 40+ airline and hotel loyalty programs; consumer materials also say 20+ airlines and 10+ hotels. Confirm the live program list.</td>
+  <td data-label="Notes">Strong free live-search tier. Covers flights, hotels, wallet, and alerts in one product.</td>
+  <td data-label="Source"><a href="https://www.pointsyeah.com/insider/product/premium" target="_blank" rel="noopener noreferrer">Premium features and monthly price</a> · <a href="https://www.pointsyeah.com/developers/getting-started" target="_blank" rel="noopener noreferrer">API getting started</a> · <a href="https://apps.apple.com/us/app/pointsyeah/id6648756794" target="_blank" rel="noopener noreferrer">US App Store listing</a></td>
+</tr>
+<tr data-name="Roame" data-cats="Award flights|Award hotels|Tracking|Alerts" data-cat0="Award flights" data-api="No" data-gap="1" data-search="roame award flights award hotels tracking alerts official membership page, annual toggle (nov 14, 2026): friends of roame $109.99 billed annually (shown as $9.16/month; $155.88 struck through, which equals 12 × $12.99). inner circle $299.99 billed annually (shown as $25.00/month; $959.88 struck through, which equals 12 × $79.99). so monthly billing, when offered, is $12.99 and $79.99. paid plans are labeled non-commercial. enterprise is by inquiry to partnerships@roame.travel; no official enterprise price was on this page. no developer docs, api keys, or partner api were found on the official site. paid plans: search up to 25 airline loyalty programs, up to 365 days out. hotel booking via roame stays is listed on the membership page. secondary reviews have cited 6 hotel programs; confirm on the site. friends includes 10 multi-region super alerts and 60-day skyview; inner circle includes 100 alerts and 180-day skyview, plus wider multi-airport search (up to 4 airports).">
+  <td data-label="Tool"><a href="https://roame.travel/subscription" target="_blank" rel="noopener noreferrer">Roame</a></td>
+  <td data-label="Category">Award flights, Award hotels, Tracking, Alerts</td>
+  <td data-label="Free tier?">Yes. Limited real-time search (4-day flexible window), SkyView Lite (7-day window for flights within 60 days), Roame Wallet, free deals emails. Non-commercial use.</td>
+  <td data-label="Paid pricing">Official membership page, annual toggle (Nov 14, 2026): Friends of Roame $109.99 billed annually (shown as $9.16/month; $155.88 struck through, which equals 12 × $12.99). Inner Circle $299.99 billed annually (shown as $25.00/month; $959.88 struck through, which equals 12 × $79.99). So monthly billing, when offered, is $12.99 and $79.99. Paid plans are labeled non-commercial. Enterprise is by inquiry to partnerships@roame.travel; no official enterprise price was on this page.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-no">No</span></td>
+  <td data-label="API details &amp; cost">No developer docs, API keys, or partner API were found on the official site.</td>
+  <td data-label="Programs covered">Paid plans: search up to 25 airline loyalty programs, up to 365 days out. Hotel booking via Roame Stays is listed on the membership page. Secondary reviews have cited 6 hotel programs; confirm on the site.</td>
+  <td data-label="Notes">Friends includes 10 multi-region Super Alerts and 60-day SkyView; Inner Circle includes 100 alerts and 180-day SkyView, plus wider multi-airport search (up to 4 airports).</td>
+  <td data-label="Source"><a href="https://roame.travel/subscription" target="_blank" rel="noopener noreferrer">Membership page</a></td>
+</tr>
+<tr data-name="Rooms.aero" data-cats="Award hotels|Alerts" data-cat0="Award hotels" data-api="Partner-only" data-gap="0" data-search="rooms.aero award hotels alerts no separate subscription. included with seats.aero pro ($12.99/mo or $109.99/year). some features may be limited if you are not logged in. uses the seats.aero partner api key, with its own 1,000 calls/day hotel quota, separate from the flight quota. commercial use follows the same written-agreement rule. choice privileges, ihg one rewards, hilton honors, marriott bonvoy, world of hyatt, i prefer, wyndham rewards. hotel product from the seats.aero team, confirmed. always confirm availability with the hotel program before transferring points.">
+  <td data-label="Tool"><a href="https://rooms.aero/" target="_blank" rel="noopener noreferrer">Rooms.aero</a></td>
+  <td data-label="Category">Award hotels, Alerts</td>
+  <td data-label="Free tier?">Yes. Official docs (updated Aug 13, 2026): search, explore a full year ahead, and create hotel award alerts without registering.</td>
+  <td data-label="Paid pricing">No separate subscription. Included with seats.aero Pro ($12.99/mo or $109.99/year). Some features may be limited if you are not logged in.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-partner">Partner-only</span></td>
+  <td data-label="API details &amp; cost">Uses the seats.aero Partner API key, with its own 1,000 calls/day hotel quota, separate from the flight quota. Commercial use follows the same written-agreement rule.</td>
+  <td data-label="Programs covered">Choice Privileges, IHG One Rewards, Hilton Honors, Marriott Bonvoy, World of Hyatt, I Prefer, Wyndham Rewards.</td>
+  <td data-label="Notes">Hotel product from the seats.aero team, confirmed. Always confirm availability with the hotel program before transferring points.</td>
+  <td data-label="Source"><a href="https://docs.seats.aero/article/90-what-is-rooms-aero" target="_blank" rel="noopener noreferrer">What is rooms.aero?</a> · <a href="https://docs.seats.aero/article/102-which-hotel-loyalty-programs-does-rooms-aero-support" target="_blank" rel="noopener noreferrer">Supported hotel programs</a></td>
+</tr>
+<tr data-name="SeatMaps.com" data-cats="Alerts" data-cat0="Alerts" data-api="Partner-only" data-gap="1" data-search="seatmaps.com alerts b2b / developer access is sold; commercial api pricing is not published and requires contacting sales. seat-map, cabin, and related media/availability api for business customers, by quote. this is aircraft seating data, not airline award inventory. airline aircraft seat maps, not mileage programs. useful for cabin research, not for finding award space. category is listed under alerts/seat tools to keep it in this comparison.">
+  <td data-label="Tool"><a href="https://seatmaps.com/for-developers/" target="_blank" rel="noopener noreferrer">SeatMaps.com</a></td>
+  <td data-label="Category">Alerts</td>
+  <td data-label="Free tier?">Consumer seat-map lookup is available on the public site. Exact free vs paid consumer limits were not fully listed on the developer page reviewed today.</td>
+  <td data-label="Paid pricing">B2B / developer access is sold; commercial API pricing is not published and requires contacting sales.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-partner">Partner-only</span></td>
+  <td data-label="API details &amp; cost">Seat-map, cabin, and related media/availability API for business customers, by quote. This is aircraft seating data, not airline award inventory.</td>
+  <td data-label="Programs covered">Airline aircraft seat maps, not mileage programs.</td>
+  <td data-label="Notes">Useful for cabin research, not for finding award space. Category is listed under alerts/seat tools to keep it in this comparison.</td>
+  <td data-label="Source"><a href="https://seatmaps.com/for-developers/" target="_blank" rel="noopener noreferrer">Developer / B2B page</a></td>
+</tr>
+<tr data-name="seats.aero" data-cats="Award flights|Alerts" data-cat0="Award flights" data-api="Partner-only" data-gap="1" data-search="seats.aero award flights alerts pro: $12.99 usd/mo or $109.99 usd/year (official register page, nov 14, 2026). this is a recent increase from the long-standing $9.99/mo price. documented partner api at developers.seats.aero. eligible pro users may generate a personal key for up to 1,000 calls/day, non-commercial use only; not all pro users can get a key. commercial use requires a written agreement; commercial pricing is not published. same key also works with the rooms.aero api under a separate 1,000 calls/day quota. there is also an mcp server and login-with-seats.aero oauth. live search is for commercial partners, not the self-serve pro key. partner docs: 20+ mileage programs and 70,000+ routes. pro also unlocks a full year of availability, advanced/sms alerts, and rooms.aero paid features. the register page returned 403 to some automated fetches but loaded via a normal page fetch with these prices. license is non-commercial without a written deal.">
+  <td data-label="Tool"><a href="https://seats.aero/register" target="_blank" rel="noopener noreferrer">seats.aero</a></td>
+  <td data-label="Category">Award flights, Alerts</td>
+  <td data-label="Free tier?">Yes. Cached award search with a shorter horizon (commonly described as about 60 days on free).</td>
+  <td data-label="Paid pricing">Pro: $12.99 USD/mo or $109.99 USD/year (official register page, Nov 14, 2026). This is a recent increase from the long-standing $9.99/mo price.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-partner">Partner-only</span></td>
+  <td data-label="API details &amp; cost">Documented Partner API at developers.seats.aero. Eligible Pro users may generate a personal key for up to 1,000 calls/day, non-commercial use only; not all Pro users can get a key. Commercial use requires a written agreement; commercial pricing is not published. Same key also works with the Rooms.aero API under a separate 1,000 calls/day quota. There is also an MCP server and Login-with-seats.aero OAuth. Live search is for commercial partners, not the self-serve Pro key.</td>
+  <td data-label="Programs covered">Partner docs: 20+ mileage programs and 70,000+ routes.</td>
+  <td data-label="Notes">Pro also unlocks a full year of availability, advanced/SMS alerts, and Rooms.aero paid features. The register page returned 403 to some automated fetches but loaded via a normal page fetch with these prices. License is non-commercial without a written deal.</td>
+  <td data-label="Source"><a href="https://seats.aero/register" target="_blank" rel="noopener noreferrer">Register / Pro pricing</a> · <a href="https://developers.seats.aero/reference/getting-started-p" target="_blank" rel="noopener noreferrer">Partner API getting started</a></td>
+</tr>
+<tr data-name="SeatSpy" data-cats="Award flights|Alerts" data-cat0="Award flights" data-api="No" data-gap="1" data-search="seatspy award flights alerts official pricing (nov 14, 2026): premium £2.99 or $3.99/month, or £29.90 / $39.90 annually (about $3.32/mo). first class £7.99 or $9.99/month, or $99.90 annually (page also shows £6.66/mo when paid annually, described as 2 months free). premium: 4 active alerts, hourly notifications, limited telegram. first class: unlimited alerts, instant notifications, whatsapp/sms caps, ba companion-voucher availability, and more. no public api was found. this is a consumer search and alert site. reward-seat search across the airlines on seatspy, with especially deep british airways / avios features (club suite filter, flight-specific ba, iberia, aer lingus, and jetblue availability). priced in gbp and usd. strong ba/avios alert tool.">
+  <td data-label="Tool"><a href="https://www.seatspy.com/pricing" target="_blank" rel="noopener noreferrer">SeatSpy</a></td>
+  <td data-label="Category">Award flights, Alerts</td>
+  <td data-label="Free tier?">Not clearly offered as a full free search tier on the pricing page extracted today (features are described under Premium and First Class).</td>
+  <td data-label="Paid pricing">Official pricing (Nov 14, 2026): Premium £2.99 or $3.99/month, or £29.90 / $39.90 annually (about $3.32/mo). First Class £7.99 or $9.99/month, or $99.90 annually (page also shows £6.66/mo when paid annually, described as 2 months free). Premium: 4 active alerts, hourly notifications, limited Telegram. First Class: unlimited alerts, instant notifications, WhatsApp/SMS caps, BA companion-voucher availability, and more.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-no">No</span></td>
+  <td data-label="API details &amp; cost">No public API was found. This is a consumer search and alert site.</td>
+  <td data-label="Programs covered">Reward-seat search across the airlines on SeatSpy, with especially deep British Airways / Avios features (Club Suite filter, flight-specific BA, Iberia, Aer Lingus, and JetBlue availability).</td>
+  <td data-label="Notes">Priced in GBP and USD. Strong BA/Avios alert tool.</td>
+  <td data-label="Source"><a href="https://www.seatspy.com/pricing" target="_blank" rel="noopener noreferrer">Official pricing</a></td>
+</tr>
+<tr data-name="StayWithPoints" data-cats="Award hotels|Alerts" data-cat0="Award hotels" data-api="Unknown" data-gap="1" data-search="staywithpoints award hotels alerts official pricing (nov 14, 2026): starter $9.99/month or $99/year (25 exact-date watches). pro $14.99/month or $149/year (40 watch units, including any-day month watches). flex $39.99/month or $399/year (100 watch units). no public api documentation was found. hotel award calendars with a strong hyatt-watching use case; confirm the full current chain list in-product. this is the current hotel-watch tool that fits the old &#x27;hyatt tools / hotel award search&#x27; slot. no current product named hotelpoints or stay well was found in nov 2026 searches.">
+  <td data-label="Tool"><a href="https://staywithpoints.com/pricing" target="_blank" rel="noopener noreferrer">StayWithPoints</a></td>
+  <td data-label="Category">Award hotels, Alerts</td>
+  <td data-label="Free tier?">Yes. $0, no credit card: public hotel browse and points calendars, plus 1 exact-date watch. No flexible-month watches.</td>
+  <td data-label="Paid pricing">Official pricing (Nov 14, 2026): Starter $9.99/month or $99/year (25 exact-date watches). Pro $14.99/month or $149/year (40 watch units, including any-day month watches). Flex $39.99/month or $399/year (100 watch units).</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-unknown">Unknown</span></td>
+  <td data-label="API details &amp; cost">No public API documentation was found.</td>
+  <td data-label="Programs covered">Hotel award calendars with a strong Hyatt-watching use case; confirm the full current chain list in-product.</td>
+  <td data-label="Notes">This is the current hotel-watch tool that fits the old &#x27;Hyatt tools / hotel award search&#x27; slot. No current product named HotelPoints or Stay Well was found in Nov 2026 searches.</td>
+  <td data-label="Source"><a href="https://staywithpoints.com/pricing" target="_blank" rel="noopener noreferrer">Official pricing</a></td>
+</tr>
+<tr data-name="Thrifty Traveler Premium" data-cats="Alerts" data-cat0="Alerts" data-api="No" data-gap="1" data-search="thrifty traveler premium alerts official page (schema and pricing table, nov 14, 2026): premium $129.99 per year (flight deals, including points-and-miles and business/first). premium+ $189.99 per year (adds hotel alerts bookable with points, and hotel suggestions in flight deals). existing premium members can add hotel alerts for $60/year. price-lock guarantee on the full $129.99 or $189.99 rate. 100-day money-back guarantee for first-time subscribers. no public api was found. this is an email/app alert product. major us airlines plus many international carriers; hotel alerts cover hilton, hyatt, ihg, and marriott. transfer-partner booking paths from amex, bilt, capital one, chase, citi, and wells fargo are mentioned in faqs. curated deal alerts, not a diy award-search engine. every deal is described as having 2+ seats.">
+  <td data-label="Tool"><a href="https://thriftytraveler.com/premium/" target="_blank" rel="noopener noreferrer">Thrifty Traveler Premium</a></td>
+  <td data-label="Category">Alerts</td>
+  <td data-label="Free tier?">Yes. Limited: a subset of deals, delivered 24 hours later.</td>
+  <td data-label="Paid pricing">Official page (schema and pricing table, Nov 14, 2026): Premium $129.99 per year (flight deals, including points-and-miles and business/first). Premium+ $189.99 per year (adds hotel alerts bookable with points, and hotel suggestions in flight deals). Existing Premium members can add hotel alerts for $60/year. Price-lock guarantee on the full $129.99 or $189.99 rate. 100-day money-back guarantee for first-time subscribers.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-no">No</span></td>
+  <td data-label="API details &amp; cost">No public API was found. This is an email/app alert product.</td>
+  <td data-label="Programs covered">Major US airlines plus many international carriers; hotel alerts cover Hilton, Hyatt, IHG, and Marriott. Transfer-partner booking paths from Amex, Bilt, Capital One, Chase, Citi, and Wells Fargo are mentioned in FAQs.</td>
+  <td data-label="Notes">Curated deal alerts, not a DIY award-search engine. Every deal is described as having 2+ seats.</td>
+  <td data-label="Source"><a href="https://thriftytraveler.com/premium/" target="_blank" rel="noopener noreferrer">Official Premium page</a></td>
+</tr>
+<tr data-name="TravelFreely" data-cats="Tracking" data-cat0="Tracking" data-api="Unknown" data-gap="1" data-search="travelfreely tracking none listed. official copy is &#x27;100% free&#x27;. no public api documentation was found. us rewards credit cards and the programs they earn into; it is a card-strategy and organization app, not an award-seat search. useful as a free card/bonus tracker, not as a redemption search tool.">
+  <td data-label="Tool"><a href="https://travelfreely.com/" target="_blank" rel="noopener noreferrer">TravelFreely</a></td>
+  <td data-label="Category">Tracking</td>
+  <td data-label="Free tier?">Yes. Official site: 100% free app. No paid tier is advertised. It does not ask for card numbers, bank logins, or SSNs — only card names and open dates.</td>
+  <td data-label="Paid pricing">None listed. Official copy is &#x27;100% FREE&#x27;.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-unknown">Unknown</span></td>
+  <td data-label="API details &amp; cost">No public API documentation was found.</td>
+  <td data-label="Programs covered">US rewards credit cards and the programs they earn into; it is a card-strategy and organization app, not an award-seat search.</td>
+  <td data-label="Notes">Useful as a free card/bonus tracker, not as a redemption search tool.</td>
+  <td data-label="Source"><a href="https://travelfreely.com/" target="_blank" rel="noopener noreferrer">Official site</a></td>
+</tr>
+<tr data-name="Wallet Flo" data-cats="Tracking" data-cat0="Tracking" data-api="Unknown" data-gap="0" data-search="wallet flo tracking official homepage (nov 14, 2026) refers to a $99 subscription (&#x27;average member gets $388/year back on our $99 subscription&#x27;). a dedicated public rate card with monthly vs annual vs renewal prices was not found. do not treat unverified third-party renewal figures as official. no public api documentation was found. broad us credit-card directory and wallet tracking, not award inventory. confirm the exact plan name and renewal price in the app or at checkout.">
+  <td data-label="Tool"><a href="https://www.walletflo.com/" target="_blank" rel="noopener noreferrer">Wallet Flo</a></td>
+  <td data-label="Category">Tracking</td>
+  <td data-label="Free tier?">Yes. Official site: calculators and editorial content are free, no sign-up required. Personalized wallet tracking lives in the Flo app.</td>
+  <td data-label="Paid pricing">Official homepage (Nov 14, 2026) refers to a $99 subscription (&#x27;Average member gets $388/year back on our $99 subscription&#x27;). A dedicated public rate card with monthly vs annual vs renewal prices was not found. Do not treat unverified third-party renewal figures as official.</td>
+  <td data-label="Public API?"><span class="mm-badge mm-badge-unknown">Unknown</span></td>
+  <td data-label="API details &amp; cost">No public API documentation was found.</td>
+  <td data-label="Programs covered">Broad US credit-card directory and wallet tracking, not award inventory.</td>
+  <td data-label="Notes">Confirm the exact plan name and renewal price in the app or at checkout.</td>
+  <td data-label="Source"><a href="https://www.walletflo.com/" target="_blank" rel="noopener noreferrer">Official homepage</a></td>
+</tr>
+          <tr data-mm-empty hidden><td class="mm-empty" colspan="9">No tools match these filters.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mm-section" id="mm-tool-detail">
+    <h2>Tool detail</h2>
+    <div class="mm-field" style="max-width:28rem;margin-bottom:0.9rem;">
+      <label class="mm-label" for="mm-pick">Pick a tool</label>
+      <select class="mm-select" id="mm-pick" data-mm-pick>
+        <option value="seats.aero" selected>seats.aero</option>
+<option value="Rooms.aero">Rooms.aero</option>
+<option value="PointsYeah">PointsYeah</option>
+<option value="Roame">Roame</option>
+<option value="point.me">point.me</option>
+<option value="AwardTool">AwardTool</option>
+<option value="AwardLogic">AwardLogic</option>
+<option value="ExpertFlyer">ExpertFlyer</option>
+<option value="AwardFares">AwardFares</option>
+<option value="Daily Drop Pro">Daily Drop Pro</option>
+<option value="Thrifty Traveler Premium">Thrifty Traveler Premium</option>
+<option value="Going (formerly Scott&#x27;s Cheap Flights)">Going (formerly Scott&#x27;s Cheap Flights)</option>
+<option value="Award Travel Finder">Award Travel Finder</option>
+<option value="AwardSecrets">AwardSecrets</option>
+<option value="Pointhound">Pointhound</option>
+<option value="MaxMyPoint">MaxMyPoint</option>
+<option value="Awayz (by Odynn)">Awayz (by Odynn)</option>
+<option value="StayWithPoints">StayWithPoints</option>
+<option value="AwardWallet">AwardWallet</option>
+<option value="TravelFreely">TravelFreely</option>
+<option value="MaxRewards">MaxRewards</option>
+<option value="CardPointers">CardPointers</option>
+<option value="Wallet Flo">Wallet Flo</option>
+<option value="Kudos">Kudos</option>
+<option value="Points Path">Points Path</option>
+<option value="SeatSpy">SeatSpy</option>
+<option value="SeatMaps.com">SeatMaps.com</option>
+<option value="Google Flights">Google Flights</option>
+<option value="ITA Matrix">ITA Matrix</option>
+      </select>
+    </div>
+    <div class="mm-static mm-detail">
+      <table>
+        <caption>Selected tool details</caption>
+        <thead><tr><th scope="col">Field</th><th scope="col">Detail</th></tr></thead>
+        <tbody data-mm-detail>
+          <tr><th scope="row">Tool</th><td><a href="https://seats.aero/register" target="_blank" rel="noopener noreferrer">seats.aero</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Cached award search with a shorter horizon (commonly described as about 60 days on free).</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Pro: $12.99 USD/mo or $109.99 USD/year (official register page, Nov 14, 2026). This is a recent increase from the long-standing $9.99/mo price.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-partner">Partner-only</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>Documented Partner API at developers.seats.aero. Eligible Pro users may generate a personal key for up to 1,000 calls/day, non-commercial use only; not all Pro users can get a key. Commercial use requires a written agreement; commercial pricing is not published. Same key also works with the Rooms.aero API under a separate 1,000 calls/day quota. There is also an MCP server and Login-with-seats.aero OAuth. Live search is for commercial partners, not the self-serve Pro key.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Partner docs: 20+ mileage programs and 70,000+ routes.</td></tr>
+<tr><th scope="row">Notes</th><td>Pro also unlocks a full year of availability, advanced/SMS alerts, and Rooms.aero paid features. The register page returned 403 to some automated fetches but loaded via a normal page fetch with these prices. License is non-commercial without a written deal.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://seats.aero/register" target="_blank" rel="noopener noreferrer">Register / Pro pricing</a> · <a href="https://developers.seats.aero/reference/getting-started-p" target="_blank" rel="noopener noreferrer">Partner API getting started</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div hidden>
+      <template data-mm-detail-src="seats.aero">
+<tr><th scope="row">Tool</th><td><a href="https://seats.aero/register" target="_blank" rel="noopener noreferrer">seats.aero</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Cached award search with a shorter horizon (commonly described as about 60 days on free).</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Pro: $12.99 USD/mo or $109.99 USD/year (official register page, Nov 14, 2026). This is a recent increase from the long-standing $9.99/mo price.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-partner">Partner-only</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>Documented Partner API at developers.seats.aero. Eligible Pro users may generate a personal key for up to 1,000 calls/day, non-commercial use only; not all Pro users can get a key. Commercial use requires a written agreement; commercial pricing is not published. Same key also works with the Rooms.aero API under a separate 1,000 calls/day quota. There is also an MCP server and Login-with-seats.aero OAuth. Live search is for commercial partners, not the self-serve Pro key.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Partner docs: 20+ mileage programs and 70,000+ routes.</td></tr>
+<tr><th scope="row">Notes</th><td>Pro also unlocks a full year of availability, advanced/SMS alerts, and Rooms.aero paid features. The register page returned 403 to some automated fetches but loaded via a normal page fetch with these prices. License is non-commercial without a written deal.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://seats.aero/register" target="_blank" rel="noopener noreferrer">Register / Pro pricing</a> · <a href="https://developers.seats.aero/reference/getting-started-p" target="_blank" rel="noopener noreferrer">Partner API getting started</a></td></tr>
+</template>
+<template data-mm-detail-src="Rooms.aero">
+<tr><th scope="row">Tool</th><td><a href="https://rooms.aero/" target="_blank" rel="noopener noreferrer">Rooms.aero</a></td></tr>
+<tr><th scope="row">Category</th><td>Award hotels, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Official docs (updated Aug 13, 2026): search, explore a full year ahead, and create hotel award alerts without registering.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>No separate subscription. Included with seats.aero Pro ($12.99/mo or $109.99/year). Some features may be limited if you are not logged in.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-partner">Partner-only</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>Uses the seats.aero Partner API key, with its own 1,000 calls/day hotel quota, separate from the flight quota. Commercial use follows the same written-agreement rule.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Choice Privileges, IHG One Rewards, Hilton Honors, Marriott Bonvoy, World of Hyatt, I Prefer, Wyndham Rewards.</td></tr>
+<tr><th scope="row">Notes</th><td>Hotel product from the seats.aero team, confirmed. Always confirm availability with the hotel program before transferring points.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://docs.seats.aero/article/90-what-is-rooms-aero" target="_blank" rel="noopener noreferrer">What is rooms.aero?</a> · <a href="https://docs.seats.aero/article/102-which-hotel-loyalty-programs-does-rooms-aero-support" target="_blank" rel="noopener noreferrer">Supported hotel programs</a></td></tr>
+</template>
+<template data-mm-detail-src="PointsYeah">
+<tr><th scope="row">Tool</th><td><a href="https://www.pointsyeah.com/insider/product/premium" target="_blank" rel="noopener noreferrer">PointsYeah</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Award hotels, Tracking, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Unlimited Live Search with tighter limits (up to 4 days, 1 origin and 1 destination), hotel Live Search, Daydream Explorer, 4 flight and 4 hotel alerts, unlimited Explorer Alerts, live seat maps, manual wallet.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Web Premium: $19.99/month (official Premium article, Aug 11, 2026). Annual web price was not printed on that article. AwardFares, citing public PointsYeah material (updated Sep 22, 2026), lists $119.95/year on the web. US App Store (checked Nov 14, 2026): $24.99/month or $149.00/year. Confirm the current checkout price; promotions appear often (the article mentioned code BF40).</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-yes">Yes</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>Official developer docs: Premium members can create an API key from the account profile. Up to 1,000 calls/day. Flight and hotel endpoints. Auth is an API key in a request header. Usage terms should be checked before any integration. API cost is not sold separately from Premium.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Developer docs say 40+ airline and hotel loyalty programs; consumer materials also say 20+ airlines and 10+ hotels. Confirm the live program list.</td></tr>
+<tr><th scope="row">Notes</th><td>Strong free live-search tier. Covers flights, hotels, wallet, and alerts in one product.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://www.pointsyeah.com/insider/product/premium" target="_blank" rel="noopener noreferrer">Premium features and monthly price</a> · <a href="https://www.pointsyeah.com/developers/getting-started" target="_blank" rel="noopener noreferrer">API getting started</a> · <a href="https://apps.apple.com/us/app/pointsyeah/id6648756794" target="_blank" rel="noopener noreferrer">US App Store listing</a></td></tr>
+</template>
+<template data-mm-detail-src="Roame">
+<tr><th scope="row">Tool</th><td><a href="https://roame.travel/subscription" target="_blank" rel="noopener noreferrer">Roame</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Award hotels, Tracking, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Limited real-time search (4-day flexible window), SkyView Lite (7-day window for flights within 60 days), Roame Wallet, free deals emails. Non-commercial use.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official membership page, annual toggle (Nov 14, 2026): Friends of Roame $109.99 billed annually (shown as $9.16/month; $155.88 struck through, which equals 12 × $12.99). Inner Circle $299.99 billed annually (shown as $25.00/month; $959.88 struck through, which equals 12 × $79.99). So monthly billing, when offered, is $12.99 and $79.99. Paid plans are labeled non-commercial. Enterprise is by inquiry to partnerships@roame.travel; no official enterprise price was on this page.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-no">No</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No developer docs, API keys, or partner API were found on the official site.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Paid plans: search up to 25 airline loyalty programs, up to 365 days out. Hotel booking via Roame Stays is listed on the membership page. Secondary reviews have cited 6 hotel programs; confirm on the site.</td></tr>
+<tr><th scope="row">Notes</th><td>Friends includes 10 multi-region Super Alerts and 60-day SkyView; Inner Circle includes 100 alerts and 180-day SkyView, plus wider multi-airport search (up to 4 airports).</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://roame.travel/subscription" target="_blank" rel="noopener noreferrer">Membership page</a></td></tr>
+</template>
+<template data-mm-detail-src="point.me">
+<tr><th scope="row">Tool</th><td><a href="https://www.point.me/our-services" target="_blank" rel="noopener noreferrer">point.me</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Official help: Basic is $0/month, with Explore plus limited Search. Reviewers commonly describe a 60-day window and 15 results per search; confirm current free caps on the plans page.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official help and our-services page: Standard $19.99/month or $129/year (list $239; 1 alert on monthly, 3 on annual). Premium $260/year (list $559.88; 5 alerts), plus a points strategy consultation, $100 concierge credit, and 10% off concierge. Concierge booking starts at $200 per passenger.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-no">No</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public award-data API or self-serve key was found. point.me markets a hosted Gateway / white-label product for banks and loyalty programs; that is a product, not a published data feed, and its price is not public.</td></tr>
+<tr><th scope="row">Programs covered</th><td>our-services page refers to 30+ loyalty programs.</td></tr>
+<tr><th scope="row">Notes</th><td>Paid plans emphasize step-by-step booking instructions, not just raw availability.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://www.point.me/our-services" target="_blank" rel="noopener noreferrer">Plans and pricing</a> · <a href="https://connect.point.me/help/what-are-the-differences-betweem-the-subscription-plans" target="_blank" rel="noopener noreferrer">Plan comparison help</a></td></tr>
+</template>
+<template data-mm-detail-src="AwardTool">
+<tr><th scope="row">Tool</th><td><a href="https://www.awardtool.com/contact" target="_blank" rel="noopener noreferrer">AwardTool</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Award hotels, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Official FAQ: 4-entry real-time searches, multi-city and round-trip, 120 days of route data, 3 award alerts, and flight deals. (A facts page checked Nov 12, 2026 also lists 90-day Panorama and 60-day hotel calendars on free.)</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Pro: $12.99/month or $109.99/year on awardtool.com (official contact FAQ and facts page, checked Nov 12, 2026). App Store prices can differ. Pro includes 36-entry live searches, 365-day Panorama/calendars, and 100 alerts.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-partner">Partner-only</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>Documented enterprise APIs (real-time search, Panorama, hotel, seat map) at awardtool.com/api-docs. An API key is issued after an access request is approved. Pricing is usage-based or committed, by quote, and is not published as a public rate card.</td></tr>
+<tr><th scope="row">Programs covered</th><td>26 airline loyalty programs and 4 hotel programs (official facts page, Nov 12, 2026). API access can be licensed per program.</td></tr>
+<tr><th scope="row">Notes</th><td>AwardTool says most data comes from travel data providers and airline APIs, not crawlers.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://www.awardtool.com/contact" target="_blank" rel="noopener noreferrer">Contact / Pro price FAQ</a> · <a href="https://www.awardtool.com/enterprise-api" target="_blank" rel="noopener noreferrer">Enterprise API</a></td></tr>
+</template>
+<template data-mm-detail-src="AwardLogic">
+<tr><th scope="row">Tool</th><td><a href="https://awardlogic.com/" target="_blank" rel="noopener noreferrer">AwardLogic</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>No ongoing free plan found. Point Hacks (updated Oct 7, 2026, a commercial partner) says there is a 3-day free trial on the monthly plan.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Not listed on the official site (homepage has no prices; /pricing returned 403). Point Hacks, updated Oct 7, 2026: day pass US$4.99 (unlimited searches, no alerts) or US$19.99/month (unlimited searches plus flight alert emails). An annual price was not on that official-partner page, so it is not listed here.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-unknown">Unknown</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API documentation was found.</td></tr>
+<tr><th scope="row">Programs covered</th><td>US, UK, and Australian frequent-flyer and bank transfer partners, per Point Hacks. Exact current program list is not on a public pricing page.</td></tr>
+<tr><th scope="row">Notes</th><td>Exists and is active (awardlogic.com). Treat the dollar figures as partner-reported until they appear on AwardLogic&#x27;s own site.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://awardlogic.com/" target="_blank" rel="noopener noreferrer">Official site</a> · <a href="https://www.pointhacks.com.au/awardlogic/" target="_blank" rel="noopener noreferrer">Point Hacks (updated Oct 7, 2026)</a></td></tr>
+</template>
+<template data-mm-detail-src="ExpertFlyer">
+<tr><th scope="row">Tool</th><td><a href="https://www.expertflyer.com/subscription" target="_blank" rel="noopener noreferrer">ExpertFlyer</a></td></tr>
+<tr><th scope="row">Category</th><td>Alerts, Award flights</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Official plan data: $0, basic seat maps and seat alerts, 1 alert at a time.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>From the official subscription page plan objects (Nov 14, 2026): Basic $6.99/mo or $71.88/year ($5.99/mo billed annually), 50 alerts, 250 queries/month, 5-day trial. Premium $12.99/mo or $131.88/year ($10.99/mo billed annually), 250 alerts, unlimited queries, 5-day trial. Elite is annual only: $239.88/year ($19.99/mo billed annually), no trial; adds expanded American Systemwide Upgrade search.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-no">No</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public developer API or key product was found on the official site.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Airline award/upgrade space, seat maps (now with AeroLOPA visuals), fare pricing, and schedule/aircraft alerts. Especially used for AA SWUs on Elite.</td></tr>
+<tr><th scope="row">Notes</th><td>Prices rose in March 2026 when the Elite tier was added. Elite is annual-only on the official plan list.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://www.expertflyer.com/subscription" target="_blank" rel="noopener noreferrer">Official pricing</a></td></tr>
+</template>
+<template data-mm-detail-src="AwardFares">
+<tr><th scope="row">Tool</th><td><a href="https://awardfares.com/pricing" target="_blank" rel="noopener noreferrer">AwardFares</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Basic: limited preview of existing availability for one program, 5 seat-map lookups/month. No live Search, alerts, Journey Planner, or Flight Schedules.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>The live pricing page is JavaScript-heavy and did not print amounts in the static HTML. AwardFares&#x27; own comparison post (updated Sep 22, 2026) lists Gold $9.99/month or $99/year (100 live searches/day, 30 Live Alerts, 100 Flex Alerts) and Diamond $19.99/month or $199/year (unlimited live searches and Flex Alerts subject to abuse controls, 500 Live Alerts). A 24-hour paid-feature trial is advertised for eligible new customers. Confirm at checkout.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-no">No</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public developer API was found in AwardFares&#x27; pricing or public docs reviewed for this chart.</td></tr>
+<tr><th scope="row">Programs covered</th><td>AwardFares says 17 searchable loyalty programs; use its program directory for the current list. No hotel award search.</td></tr>
+<tr><th scope="row">Notes</th><td>Flights, alerts, journey planner, and seat maps. No hotel product.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://awardfares.com/pricing" target="_blank" rel="noopener noreferrer">Pricing page</a> · <a href="https://awardfares.com/blog/awardfares-vs-pointsyeah/" target="_blank" rel="noopener noreferrer">AwardFares plan details (Sep 22, 2026)</a></td></tr>
+</template>
+<template data-mm-detail-src="Daily Drop Pro">
+<tr><th scope="row">Tool</th><td><a href="https://www.dailydrop.com/pro" target="_blank" rel="noopener noreferrer">Daily Drop Pro</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Award hotels</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Limited plan is $0. Official compare page contrasts Limited with Pro; real-time points search is the Pro headline feature. Exact Limited search caps were not fully itemized in the HTML extracted today.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official pages (Nov 14, 2026): Daily Drop Pro is normally $149 per year, billed annually. The marketing site was also promoting $99 (Black Friday / bundle copy, including a $50 saving vs $149). Confirm the live checkout price.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-unknown">Unknown</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API documentation was found.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Real-time points search for flights (and hotel points search is marketed on Pro). Exact program list was not fully extracted from the compare page.</td></tr>
+<tr><th scope="row">Notes</th><td>Deal-alert plus points-search hybrid, not a classic calendar award engine.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://www.dailydrop.com/pro" target="_blank" rel="noopener noreferrer">Pro marketing page</a> · <a href="https://www.dailydrop.com/pro/compare" target="_blank" rel="noopener noreferrer">Plan compare</a></td></tr>
+</template>
+<template data-mm-detail-src="Thrifty Traveler Premium">
+<tr><th scope="row">Tool</th><td><a href="https://thriftytraveler.com/premium/" target="_blank" rel="noopener noreferrer">Thrifty Traveler Premium</a></td></tr>
+<tr><th scope="row">Category</th><td>Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Limited: a subset of deals, delivered 24 hours later.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official page (schema and pricing table, Nov 14, 2026): Premium $129.99 per year (flight deals, including points-and-miles and business/first). Premium+ $189.99 per year (adds hotel alerts bookable with points, and hotel suggestions in flight deals). Existing Premium members can add hotel alerts for $60/year. Price-lock guarantee on the full $129.99 or $189.99 rate. 100-day money-back guarantee for first-time subscribers.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-no">No</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API was found. This is an email/app alert product.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Major US airlines plus many international carriers; hotel alerts cover Hilton, Hyatt, IHG, and Marriott. Transfer-partner booking paths from Amex, Bilt, Capital One, Chase, Citi, and Wells Fargo are mentioned in FAQs.</td></tr>
+<tr><th scope="row">Notes</th><td>Curated deal alerts, not a DIY award-search engine. Every deal is described as having 2+ seats.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://thriftytraveler.com/premium/" target="_blank" rel="noopener noreferrer">Official Premium page</a></td></tr>
+</template>
+<template data-mm-detail-src="Going (formerly Scott&#x27;s Cheap Flights)">
+<tr><th scope="row">Tool</th><td><a href="https://www.going.com/elite" target="_blank" rel="noopener noreferrer">Going (formerly Scott&#x27;s Cheap Flights)</a></td></tr>
+<tr><th scope="row">Category</th><td>Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Limited: a sample of deals, focused on continental US, no credit card needed.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official Elite page (Nov 14, 2026): Premium $49/year billed annually (shown as $4.08/mo; first-year promo $44). Elite $199/year billed annually (shown as $16.58/mo; first-year promo $179). Elite includes everything in Premium plus premium economy, business, and first-class cash and points deals.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-no">No</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API was found. Email/app deal alerts only.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Cash and points-and-miles deals across fare classes on Elite; not a multi-program award calendar search.</td></tr>
+<tr><th scope="row">Notes</th><td>Rebrand: this is the current name of Scott&#x27;s Cheap Flights. Standard prices are $49 and $199; the lower first-year figures are promotions shown on the page today.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://www.going.com/elite" target="_blank" rel="noopener noreferrer">Going Elite / plan compare</a></td></tr>
+</template>
+<template data-mm-detail-src="Award Travel Finder">
+<tr><th scope="row">Tool</th><td><a href="https://awardtravelfinder.com/pricing" target="_blank" rel="noopener noreferrer">Award Travel Finder</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Official pricing page: Free $0.00 forever, no card needed, with limited agent/search use (the comparison table lists 3 daily searches and 3 active route monitors on Free).</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official consumer pricing (Nov 14, 2026): Premium $9.99/month, or $79.99/year (shown as $6.67/month, 3 months free). A higher Pro plan is described at $199/month for award-booking advisors (multi-passenger search and related tools).</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-yes">Yes</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>Official enterprise API page publishes prices: Developer $97.00/month for 500 calls; Launch $149.00/month for 5,000; Partner $499.00/month for 20,000 (display in your own product); Scale $1,499.00/month for 100,000. A free evaluation is offered. Also exposes MCP for agents.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Consumer and API coverage were not fully enumerated on the pricing HTML extracted today; check the product/API docs for the current program list.</td></tr>
+<tr><th scope="row">Notes</th><td>One of the few vendors with a public commercial API price list.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://awardtravelfinder.com/pricing" target="_blank" rel="noopener noreferrer">Consumer pricing</a> · <a href="https://awardtravelfinder.com/enterprise-api" target="_blank" rel="noopener noreferrer">Enterprise API &amp; MCP</a></td></tr>
+</template>
+<template data-mm-detail-src="AwardSecrets">
+<tr><th scope="row">Tool</th><td><a href="https://awardsecrets.com/pricing.html" target="_blank" rel="noopener noreferrer">AwardSecrets</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. 10 live award searches, no card needed (Google sign-in).</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official pricing page: Membership US$9.99/month for unlimited live award searches and up to 5 award-seat alerts, cancel anytime.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-yes">Yes</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>Official API plans: Sandbox US$49/month for 1,000 queries (evaluation) and Developer US$499/month for 10,000 queries, with no overage charges stated (requests beyond the cap are not fulfilled).</td></tr>
+<tr><th scope="row">Programs covered</th><td>Award availability and points pricing via the API; the exact consumer program list should be confirmed on the site.</td></tr>
+<tr><th scope="row">Notes</th><td>Unusually transparent API pricing for this category.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://awardsecrets.com/pricing.html" target="_blank" rel="noopener noreferrer">Official pricing</a></td></tr>
+</template>
+<template data-mm-detail-src="Pointhound">
+<tr><th scope="row">Tool</th><td><a href="https://www.pointhound.com/" target="_blank" rel="noopener noreferrer">Pointhound</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Official FAQ and homepage: all search tools and booking instructions, including all cabin classes, are free. Basic deal digest is free (4–8 emails/week, one airport, economy, shorter travel window).</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official homepage (Nov 14, 2026): Premium Deals Digest $99/year, shown as $79 with code LAUNCH20 ($20 off the first year). 7-day free trial, billed annually. Premium adds business/first deals, up to 3 origin airports, a 365-day window, up to 20 flight alerts, and digest controls. Concierge booking: $150 first passenger, $100 each additional.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-no">No</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No official public API was found. FAQ says search covers about 150 airlines, with JetBlue and Southwest still coming.</td></tr>
+<tr><th scope="row">Programs covered</th><td>About 150 airlines, plus major transferable-point programs (Chase, Amex, Capital One, and others).</td></tr>
+<tr><th scope="row">Notes</th><td>The paid product is the personalized digest and alerts, not the search tool itself.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://www.pointhound.com/" target="_blank" rel="noopener noreferrer">Homepage (Premium price)</a> · <a href="https://www.pointhound.com/faq" target="_blank" rel="noopener noreferrer">FAQ</a></td></tr>
+</template>
+<template data-mm-detail-src="MaxMyPoint">
+<tr><th scope="row">Tool</th><td><a href="https://newui.maxmypoint.com/pricing" target="_blank" rel="noopener noreferrer">MaxMyPoint</a></td></tr>
+<tr><th scope="row">Category</th><td>Award hotels, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Member / Free tier: 1 total alert, 10 hotel-detail views/day, 12 calendar refreshes/day.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official pricing page (Nov 14, 2026): Gold $3.99/month or $39.99/year (was $47.88). Platinum $7.99/month or $79.99/year (was $95.88). Gold: 10 alerts, 20 detail views/day, 24 refreshes/day. Platinum: 25 alerts, 50 views/day, 60 refreshes/day, plus Any Day and Holiday alerts. 3-day full refund.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-no">No</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public developer API or business/API pricing tier was found.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Major hotel loyalty programs (Marriott, Hilton, Hyatt, IHG, and others typically supported; confirm the current list in-product).</td></tr>
+<tr><th scope="row">Notes</th><td>A standard hotel-award calendar and alert tool.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://newui.maxmypoint.com/pricing" target="_blank" rel="noopener noreferrer">Official pricing</a></td></tr>
+</template>
+<template data-mm-detail-src="Awayz (by Odynn)">
+<tr><th scope="row">Tool</th><td><a href="https://www.awayz.com/" target="_blank" rel="noopener noreferrer">Awayz (by Odynn)</a></td></tr>
+<tr><th scope="row">Category</th><td>Award hotels, Award flights, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>A free trial is widely described in reviews, but the official homepage/pricing URLs did not print plan limits or prices in the page source on Nov 14, 2026.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Not listed on the official site pages checked (www.awayz.com and /pricing rendered almost no public price text). Secondary sources conflict, so no single figure is treated as current: AwardWallet&#x27;s hotel-tool comparison lists a $5.99 72-hour Trip Pass and Premium at $14.99/month or $150/year; a June 2024 AwardWallet review listed $4.99 / $11.99/month / $99.99/year. Confirm on the Awayz checkout screen.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-unknown">Unknown</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API documentation was found.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Reviews have listed Accor, Choice, Hilton, IHG, Marriott, Hyatt, and Wyndham, plus a flights beta. Confirm current coverage in the product.</td></tr>
+<tr><th scope="row">Notes</th><td>Still operating; branding is now &#x27;Awayz by Odynn&#x27;. Do not publish a price until it is visible on Awayz&#x27;s own checkout or pricing page.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://www.awayz.com/" target="_blank" rel="noopener noreferrer">Official site</a> · <a href="https://awardwallet.com/hotels/award-search-tool-comparison/" target="_blank" rel="noopener noreferrer">AwardWallet hotel-tool comparison</a></td></tr>
+</template>
+<template data-mm-detail-src="StayWithPoints">
+<tr><th scope="row">Tool</th><td><a href="https://staywithpoints.com/pricing" target="_blank" rel="noopener noreferrer">StayWithPoints</a></td></tr>
+<tr><th scope="row">Category</th><td>Award hotels, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. $0, no credit card: public hotel browse and points calendars, plus 1 exact-date watch. No flexible-month watches.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official pricing (Nov 14, 2026): Starter $9.99/month or $99/year (25 exact-date watches). Pro $14.99/month or $149/year (40 watch units, including any-day month watches). Flex $39.99/month or $399/year (100 watch units).</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-unknown">Unknown</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API documentation was found.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Hotel award calendars with a strong Hyatt-watching use case; confirm the full current chain list in-product.</td></tr>
+<tr><th scope="row">Notes</th><td>This is the current hotel-watch tool that fits the old &#x27;Hyatt tools / hotel award search&#x27; slot. No current product named HotelPoints or Stay Well was found in Nov 2026 searches.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://staywithpoints.com/pricing" target="_blank" rel="noopener noreferrer">Official pricing</a></td></tr>
+</template>
+<template data-mm-detail-src="AwardWallet">
+<tr><th scope="row">Tool</th><td><a href="https://awardwallet.com/pricing" target="_blank" rel="noopener noreferrer">AwardWallet</a></td></tr>
+<tr><th scope="row">Category</th><td>Tracking</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Account tracking with limits: 2 updates per loyalty account per 24 hours, limited expiration visibility, ads, 1 year of travel history.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>AwardWallet Plus: $49.99 USD per year (official pricing page, Nov 14, 2026). Unlimited updates, full expiration tracking, auto-refresh, transaction history, elite-status progress, ad-free, up to 10 years of travel history, and personal API access to your loyalty data.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-yes">Yes</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>Several APIs, with different access: (1) Plus subscribers can access their own loyalty data via API (documented from the pricing page). (2) Account Access API is OAuth2 and provided free of charge. (3) Business APIs — Email Parsing, Web Parsing (600+ programs), Credit Card Bonus, Hotel Award Search, and Flight Award Search — are partner products; pricing is not listed, contact AwardWallet. Do not confuse the consumer Plus API with a bulk award-availability feed.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Consumer app tracks a very large set of airline, hotel, and other loyalty accounts. Business hotel/flight award APIs support major programs (lists on the API page did not fully render in the fetch).</td></tr>
+<tr><th scope="row">Notes</th><td>Primarily a tracker. The award-search APIs are partner/business products, not a consumer award engine.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://awardwallet.com/pricing" target="_blank" rel="noopener noreferrer">Plus pricing</a> · <a href="https://awardwallet.com/api/main" target="_blank" rel="noopener noreferrer">API overview</a></td></tr>
+</template>
+<template data-mm-detail-src="TravelFreely">
+<tr><th scope="row">Tool</th><td><a href="https://travelfreely.com/" target="_blank" rel="noopener noreferrer">TravelFreely</a></td></tr>
+<tr><th scope="row">Category</th><td>Tracking</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Official site: 100% free app. No paid tier is advertised. It does not ask for card numbers, bank logins, or SSNs — only card names and open dates.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>None listed. Official copy is &#x27;100% FREE&#x27;.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-unknown">Unknown</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API documentation was found.</td></tr>
+<tr><th scope="row">Programs covered</th><td>US rewards credit cards and the programs they earn into; it is a card-strategy and organization app, not an award-seat search.</td></tr>
+<tr><th scope="row">Notes</th><td>Useful as a free card/bonus tracker, not as a redemption search tool.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://travelfreely.com/" target="_blank" rel="noopener noreferrer">Official site</a></td></tr>
+</template>
+<template data-mm-detail-src="MaxRewards">
+<tr><th scope="row">Tool</th><td><a href="https://help.maxrewards.com/en/articles/12747576-what-are-the-maxrewards-subscription-tiers" target="_blank" rel="noopener noreferrer">MaxRewards</a></td></tr>
+<tr><th scope="row">Category</th><td>Tracking</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Bronze is completely free: balances, bills, credit scores, transactions, and best-card recommendations.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official help article dated Nov 4, 2025 (confirm, because it is older than this check): Gold starts at $9/month, billed annually ($108/year), sliding-scale. Platinum starts at $20/month, billed annually ($240/year), sliding-scale from $20–$30/month. Gold adds offer activation, bonus/benefit trackers; Platinum adds business-spend and receipt tools.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-unknown">Unknown</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API documentation was found.</td></tr>
+<tr><th scope="row">Programs covered</th><td>US credit-card issuers and offers, not airline award inventory.</td></tr>
+<tr><th scope="row">Notes</th><td>Price source is a Nov 4, 2025 help article. Re-check in the app or on maxrewards.com before publishing a 2026 price.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://help.maxrewards.com/en/articles/12747576-what-are-the-maxrewards-subscription-tiers" target="_blank" rel="noopener noreferrer">Subscription tiers (dated Nov 4, 2025)</a></td></tr>
+</template>
+<template data-mm-detail-src="CardPointers">
+<tr><th scope="row">Tool</th><td><a href="https://help.cardpointers.com/article/43-how-much-does-cardpointers-cost" target="_blank" rel="noopener noreferrer">CardPointers</a></td></tr>
+<tr><th scope="row">Category</th><td>Tracking</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. A feature-rich free version is offered.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official help center, last updated Oct 3, 2026: CardPointers+ is $11.99/month (free trial), $99.99/year (free trial), or $299.99 lifetime (one-time).</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-unknown">Unknown</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API documentation was found. The paid product is known for syncing issuer offers (Amex, Chase, Bank of America, Citi, US Bank, Wells Fargo).</td></tr>
+<tr><th scope="row">Programs covered</th><td>US credit-card offers, benefits, and multipliers — not award-seat search.</td></tr>
+<tr><th scope="row">Notes</th><td>Card-offer and perk tracker.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://help.cardpointers.com/article/43-how-much-does-cardpointers-cost" target="_blank" rel="noopener noreferrer">Official pricing help (updated Oct 3, 2026)</a></td></tr>
+</template>
+<template data-mm-detail-src="Wallet Flo">
+<tr><th scope="row">Tool</th><td><a href="https://www.walletflo.com/" target="_blank" rel="noopener noreferrer">Wallet Flo</a></td></tr>
+<tr><th scope="row">Category</th><td>Tracking</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Official site: calculators and editorial content are free, no sign-up required. Personalized wallet tracking lives in the Flo app.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official homepage (Nov 14, 2026) refers to a $99 subscription (&#x27;Average member gets $388/year back on our $99 subscription&#x27;). A dedicated public rate card with monthly vs annual vs renewal prices was not found. Do not treat unverified third-party renewal figures as official.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-unknown">Unknown</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API documentation was found.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Broad US credit-card directory and wallet tracking, not award inventory.</td></tr>
+<tr><th scope="row">Notes</th><td>Confirm the exact plan name and renewal price in the app or at checkout.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://www.walletflo.com/" target="_blank" rel="noopener noreferrer">Official homepage</a></td></tr>
+</template>
+<template data-mm-detail-src="Kudos">
+<tr><th scope="row">Tool</th><td><a href="https://support.joinkudos.com/en/articles/13124890-what-is-kudos-premium" target="_blank" rel="noopener noreferrer">Kudos</a></td></tr>
+<tr><th scope="row">Category</th><td>Tracking</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Official help: core features stay free, including best-card recommendations at 2+ million stores, Boost cash back, autofill, and card management.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Exact dollar amounts were not listed on the official pricing or Premium help pages that could be read on Nov 14, 2026 (the pricing URL is a JS app and did not print prices). Official help says Premium is an annual plan or a one-time Lifetime plan, and directs readers to joinkudos.com for current Lifetime pricing. Do not invent a number.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-unknown">Unknown</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API documentation was found.</td></tr>
+<tr><th scope="row">Programs covered</th><td>3,000+ credit cards, card-linked offers, and Boost partners — not airline award search.</td></tr>
+<tr><th scope="row">Notes</th><td>Confirm current Premium and Lifetime prices in the Kudos app or on joinkudos.com before publishing.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://support.joinkudos.com/en/articles/13124890-what-is-kudos-premium" target="_blank" rel="noopener noreferrer">What is Kudos Premium?</a> · <a href="https://www.joinkudos.com/pricing" target="_blank" rel="noopener noreferrer">Pricing URL (prices did not render)</a></td></tr>
+</template>
+<template data-mm-detail-src="Points Path">
+<tr><th scope="row">Tool</th><td><a href="https://pointspath.com/pricing" target="_blank" rel="noopener noreferrer">Points Path</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights</td></tr>
+<tr><th scope="row">Free tier?</th><td>A free vs paid comparison exists on pointspath.com/pricing, but the page is JavaScript-rendered and did not return plan limits or prices to a static or markdown fetch on Nov 14, 2026.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Not listed from an official page that actually rendered amounts today. Third-party articles in 2026 have cited Pro at $9.99/month or $99.99/year; those figures are unverified here. Confirm on https://pointspath.com/pricing or in the extension/checkout.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-unknown">Unknown</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API documentation was found. The product is a Google Flights-based award search layer / extension, not a standalone data API.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Secondary coverage has described a large set of airline programs inside Google Flights; the official count was not readable today.</td></tr>
+<tr><th scope="row">Notes</th><td>Leave prices off any public chart until the official pricing page is read in a browser.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://pointspath.com/pricing" target="_blank" rel="noopener noreferrer">Official pricing page</a></td></tr>
+</template>
+<template data-mm-detail-src="SeatSpy">
+<tr><th scope="row">Tool</th><td><a href="https://www.seatspy.com/pricing" target="_blank" rel="noopener noreferrer">SeatSpy</a></td></tr>
+<tr><th scope="row">Category</th><td>Award flights, Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Not clearly offered as a full free search tier on the pricing page extracted today (features are described under Premium and First Class).</td></tr>
+<tr><th scope="row">Paid pricing</th><td>Official pricing (Nov 14, 2026): Premium £2.99 or $3.99/month, or £29.90 / $39.90 annually (about $3.32/mo). First Class £7.99 or $9.99/month, or $99.90 annually (page also shows £6.66/mo when paid annually, described as 2 months free). Premium: 4 active alerts, hourly notifications, limited Telegram. First Class: unlimited alerts, instant notifications, WhatsApp/SMS caps, BA companion-voucher availability, and more.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-no">No</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No public API was found. This is a consumer search and alert site.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Reward-seat search across the airlines on SeatSpy, with especially deep British Airways / Avios features (Club Suite filter, flight-specific BA, Iberia, Aer Lingus, and JetBlue availability).</td></tr>
+<tr><th scope="row">Notes</th><td>Priced in GBP and USD. Strong BA/Avios alert tool.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://www.seatspy.com/pricing" target="_blank" rel="noopener noreferrer">Official pricing</a></td></tr>
+</template>
+<template data-mm-detail-src="SeatMaps.com">
+<tr><th scope="row">Tool</th><td><a href="https://seatmaps.com/for-developers/" target="_blank" rel="noopener noreferrer">SeatMaps.com</a></td></tr>
+<tr><th scope="row">Category</th><td>Alerts</td></tr>
+<tr><th scope="row">Free tier?</th><td>Consumer seat-map lookup is available on the public site. Exact free vs paid consumer limits were not fully listed on the developer page reviewed today.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>B2B / developer access is sold; commercial API pricing is not published and requires contacting sales.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-partner">Partner-only</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>Seat-map, cabin, and related media/availability API for business customers, by quote. This is aircraft seating data, not airline award inventory.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Airline aircraft seat maps, not mileage programs.</td></tr>
+<tr><th scope="row">Notes</th><td>Useful for cabin research, not for finding award space. Category is listed under alerts/seat tools to keep it in this comparison.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://seatmaps.com/for-developers/" target="_blank" rel="noopener noreferrer">Developer / B2B page</a></td></tr>
+</template>
+<template data-mm-detail-src="Google Flights">
+<tr><th scope="row">Tool</th><td><a href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer">Google Flights</a></td></tr>
+<tr><th scope="row">Category</th><td>Cash fares</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. Full cash-fare search and price tracking at no charge.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>None for the consumer tool.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-no">No</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>There is no official public Google Flights API. Third-party scraping APIs exist but are unofficial and are not a Google product.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Cash airfares worldwide. Not an award-search engine, though some extensions (see Points Path) layer points on top.</td></tr>
+<tr><th scope="row">Notes</th><td>Included as the cash baseline for comparing award prices, not as a miles tool.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer">Google Flights</a></td></tr>
+</template>
+<template data-mm-detail-src="ITA Matrix">
+<tr><th scope="row">Tool</th><td><a href="https://matrix.itasoftware.com/" target="_blank" rel="noopener noreferrer">ITA Matrix</a></td></tr>
+<tr><th scope="row">Category</th><td>Cash fares</td></tr>
+<tr><th scope="row">Free tier?</th><td>Yes. The public Matrix search tool is free to use.</td></tr>
+<tr><th scope="row">Paid pricing</th><td>No consumer subscription is listed on the public Matrix site.</td></tr>
+<tr><th scope="row">Public API?</th><td><span class="mm-badge mm-badge-no">No</span></td></tr>
+<tr><th scope="row">API details &amp; cost</th><td>No official public API or published API price list was found. It is a Google/ITA fare-shopping tool, not a licensed award-data feed.</td></tr>
+<tr><th scope="row">Programs covered</th><td>Cash fares and advanced fare-routing, not award inventory.</td></tr>
+<tr><th scope="row">Notes</th><td>Power-user cash fare tool. Still the classic baseline alongside Google Flights.</td></tr>
+<tr><th scope="row">Sources</th><td><a href="https://matrix.itasoftware.com/" target="_blank" rel="noopener noreferrer">ITA Matrix</a></td></tr>
+</template>
+    </div>
+  </section>
+
+  <section class="mm-section" id="mm-api-snapshot">
+    <h2>API snapshot</h2>
+    <p class="mm-caption">Only rows where a public, partner, or documented API was actually found. Unknown means no docs were located, not that an API is impossible.</p>
+    <div class="mm-static">
+      <table>
+        <caption>Documented public or partner APIs</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tool</th>
+            <th scope="col">Access</th>
+            <th scope="col">What you get</th>
+            <th scope="col">Published cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>PointsYeah</td><td><span class="mm-badge mm-badge-yes">Yes</span></td><td>Flight and hotel award endpoints; key created in the Premium profile</td><td>Included with Premium; 1,000 calls/day</td></tr>
+<tr><td>Award Travel Finder</td><td><span class="mm-badge mm-badge-yes">Yes</span></td><td>Commercial award API and MCP, with display rights on Partner and Scale</td><td>Developer $97, Launch $149, Partner $499, Scale $1,499 per month</td></tr>
+<tr><td>AwardSecrets</td><td><span class="mm-badge mm-badge-yes">Yes</span></td><td>Award availability and points-pricing queries</td><td>Sandbox US$49/mo (1,000 queries); Developer US$499/mo (10,000)</td></tr>
+<tr><td>AwardWallet</td><td><span class="mm-badge mm-badge-yes">Yes</span></td><td>Plus: your own loyalty data. Account Access API is free OAuth. Business parsing and award-search APIs are separate</td><td>Plus $49.99/year for the personal API; business APIs by quote; Account Access API free</td></tr>
+<tr><td>seats.aero / Rooms.aero</td><td><span class="mm-badge mm-badge-partner">Partner-only</span></td><td>Cached award search, routes, trip detail; Rooms.aero hotel API on a separate quota; commercial live search by agreement</td><td>Included for eligible Pro users at 1,000 calls/day, non-commercial; commercial price not published</td></tr>
+<tr><td>AwardTool</td><td><span class="mm-badge mm-badge-partner">Partner-only</span></td><td>Real-time, Panorama, hotel, and seat-map enterprise APIs</td><td>By quote; usage-based or committed; not a public rate card</td></tr>
+<tr><td>SeatMaps.com</td><td><span class="mm-badge mm-badge-partner">Partner-only</span></td><td>Seat-map and cabin data for B2B, not award inventory</td><td>By quote; not published</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:0.9rem;">Consumer search apps with no public API found on this pass: Roame, point.me, AwardFares, ExpertFlyer, Pointhound, SeatSpy, MaxMyPoint, Daily Drop, Thrifty Traveler, and Going. point.me's Gateway is a hosted white-label product for banks, not a self-serve data feed.</p>
+  </section>
+
+  <section class="mm-section" id="mm-ai-prompt">
+    <h2>Copy-paste prompt: search award space with your own AI</h2>
+    <p class="mm-caption">Built for the seats.aero Partner API. Paste it into an AI tool that can run code (for example, Claude Code on your computer), fill in the settings block, and it searches, filters, and ranks award space for you.</p>
+    <div class="mm-callout mm-callout-warn">
+      <p class="mm-callout-lead">Personal, non-commercial use only</p>
+      <p>This runs on <strong>your</strong> AI tool with <strong>your own</strong> seats.aero Pro API key. Monkey Miles does not run it, store your key, or see your results. seats.aero&#39;s personal keys are for non-commercial use only, and not every Pro account is eligible for one. See the seats.aero row in the table above.</p>
+    </div>
+    <ol class="mm-steps">
+      <li><strong>Get a key.</strong> With seats.aero Pro, generate a personal API key from your seats.aero account if it&#39;s offered to you.</li>
+      <li><strong>Keep the key private.</strong> Save it on your computer as an environment variable named <code>SEATS_AERO_API_KEY</code>. Never paste the key itself into a chat.</li>
+      <li><strong>Copy the prompt</strong> and paste it into your AI tool.</li>
+      <li><strong>Edit the MY SETTINGS block</strong> with your airports, dates, points, and price limits. The bracketed values are examples. The AI will ask about anything you leave blank.</li>
+      <li><strong>Before transferring points,</strong> confirm the award is bookable on the airline&#39;s own site. Transfers are one way.</li>
+    </ol>
+    <div class="mm-prompt">
+      <div class="mm-prompt-bar">
+        <span class="mm-prompt-title">&#129302; Award search prompt</span>
+        <button type="button" class="mm-copy-btn" data-mm-copy>Copy prompt</button>
+      </div>
+      <pre class="mm-prompt-text" data-mm-prompt tabindex="0">You are my award-travel search assistant. You will write and run code that searches the seats.aero Partner API for award availability, then filters and ranks the results using the rules below.
+
+I have no coding background and want to learn. As you build the script, explain what each part does in plain English, briefly.
+
+=====================================================
+MY SETTINGS (edit these for each trip)
+Ask me ONLY about fields that are still blank or in [brackets].
+=====================================================
+
+Trip
+- Home airport(s), willing to position from: [IND, ORD, CVG]
+- Destination airport(s) or region: [LHR, CDG, or "anywhere in Europe"]
+- Trip type: [one way / round trip]
+- Outbound date range: [2027-03-01 to 2027-03-31]
+- Return date range (round trip only): [dates]
+- Open-jaw OK (return from a different city)? [yes / no]
+- Travelers: [2]
+
+Cabin
+- Cabin: [business]
+- Fallback cabin: [premium economy / none]
+- Mixed-cabin itineraries OK? [no = 100% in my cabin / yes, at least __% of distance]
+
+Routing
+- Nonstop only? [no]
+- Max stops: [1]
+- Max total travel time: [e.g., 20 hours]
+
+Programs, points, and price limits
+- Programs I can book with or transfer to: [Alaska Atmos, Aeroplan, Flying Blue, AAdvantage, United, Virgin Atlantic, Avios]
+- Points I hold: [Amex MR 200k, Chase UR 150k, Bilt 80k, Citi TY 100k, Capital One 60k]
+- My max price per person, one way, by program: [Alaska ≤ 55k business, Aeroplan ≤ 70k, Flying Blue ≤ 75k, AAdvantage ≤ 57.5k]
+- My "normal" price per program and cabin, for phantom-space checks: [Alaska J ~55k, Aeroplan J ~60-70k, ...]
+- My value per point (cents), for tie-breaking: [MR 1.5, UR 1.5, Bilt 1.6, TY 1.4, C1 1.4]
+
+Preferences
+- Aspirational products (airline + aircraft): [Qatar Qsuites on 777/A350; ANA The Room on 777-300ER; Singapore Suites on A380; Lufthansa First; JAL First]
+- Most extra points per person I'll pay for an aspirational product vs. the cheapest option: [e.g., 30k]
+- Airlines to avoid: [carrier codes]
+- Surcharge threshold, taxes and fees per person one way: [$250]
+
+Alerts (only if making this a daily script)
+- How to alert me: [email / text / write to a file]
+- What counts as alert-worthy: [a NEW result under my max price that wasn't in yesterday's run]
+
+=====================================================
+RULES (don't change per trip)
+=====================================================
+
+## Where code runs
+- This must run somewhere with internet access to seats.aero (for example, Claude Code on my computer).
+- If you can't reach the API from where you are, don't fake results. Write the script and give me exact step-by-step instructions to run it myself.
+
+## API access
+- My Partner API key is in the environment variable SEATS_AERO_API_KEY. Never print, log, save, or repeat it.
+- Base URL: https://seats.aero/partnerapi
+- Headers on every request: `Partner-Authorization: &lt;key&gt;` and `accept: application/json`.
+- Personal, non-commercial use only, per seats.aero's API terms.
+- Before writing code, check the official docs at https://developers.seats.aero. If any parameter or field name below differs from the docs, follow the docs and tell me what changed.
+
+## Call budget
+- Pro allows roughly 1,000 calls/day. Treat that as a ceiling, not a target.
+- Before searching, tell me your plan and an estimate of how many calls it will use.
+- Hard cap: 50 calls per run. Stop and ask before going over.
+- Cache every response locally with a timestamp. Reuse cached responses less than 6 hours old instead of calling again.
+- At the end, report exactly how many calls you used.
+
+## How to search
+1. Use Cached Search, `GET /search`:
+   - `origin_airport`, `destination_airport`: comma-separated IATA codes, so all my airports go in one call.
+   - `start_date`, `end_date`: cover my whole range in one call.
+   - `cabins`: comma-separated (e.g., `business,premium`) to include my fallback cabin in the same call.
+   - `sources`: comma-separated program codes from the docs.
+   - `carriers`: use it to exclude or target airlines where possible.
+   - `only_direct_flights=true` if I chose nonstop only.
+   - `min_cabin_pct`: 100 unless I allowed mixed cabins.
+   - `include_trips=true` to get flight details in the same call.
+   - `order_by=lowest_mileage`.
+   - `take=1000`, then page with `cursor`/`skip` until there are no more results.
+2. Cabin fields use prefixes: Y = economy, W = premium economy, J = business, F = first (e.g., `JAvailable`, `JMileageCost`, `JRemainingSeats`, `JAirlines`, `JDirect`). Also read `Source`, `Date`, origin, destination, and the last-updated timestamp.
+3. Only call `GET /trips/{id}` for results that pass my filters AND are still missing details (flight numbers, times, aircraft, connections, taxes and fees).
+4. For a broad scan of one program (for example, all business class from North America to Europe on Aeroplan), use Bulk Availability, `GET /availability`, with `source`, `cabin`, `origin_region`/`destination_region`, and dates, instead of many small searches.
+5. Round trips: search each direction separately. If open-jaw is OK, include the other destination airports for the return.
+
+## Filtering
+- Drop results with fewer remaining seats than my number of travelers.
+- If a program doesn't report seat counts (blank or 0 where availability is true), don't drop it. Keep it and flag "seat count unknown".
+- Drop results above my max price for that program.
+- Drop results over my max stops or max travel time.
+- Drop airlines on my avoid list.
+
+## Ranking
+1. Aspirational products first, but only if they match the airline AND aircraft I listed, and only if they cost no more than my "most extra points" limit above the cheapest qualifying option.
+2. Then lowest total cost, where cost = points × my value per point for the cheapest currency that transfers to that program, plus taxes and fees in dollars.
+3. Then fewest stops, then shortest total travel time.
+- For each route and program, note how many dates in my range have space for my whole party. More dates = more flexibility; mention this.
+
+## Flags
+- SURCHARGE: taxes and fees above my surcharge threshold.
+- STALE: last updated more than 48 hours ago. Label "unverified, check live".
+- PHANTOM?: price more than 30% below my "normal" price for that program and cabin. Confirm on the airline's site before transferring.
+- MIXED CABIN: any segment not in my selected cabin.
+- SEATS UNKNOWN: see filtering rules.
+
+## Transfer partners
+- Don't rely on memory for transfer ratios or bonuses; they change.
+- Look up current transfer partners and ratios, and say when each was last confirmed.
+- For current transfer bonuses, check the Monkey Miles Transfer Bonus Hub: https://monkeymiles.boardingarea.com/transfer-bonus-hub/
+- If you can't confirm a ratio or bonus, say so instead of guessing.
+
+## Output
+1. A table with: date, route (including connection airports), program, points per person, total points for my party, cash taxes/fees (per person and total), cabin, airline(s), flight numbers, aircraft, seats left, data age, flags.
+2. My top 3 picks. For each:
+   - Which of my currencies transfer to that program, at what ratio, and whether a transfer bonus is worth checking.
+   - Whether I have enough points for my whole party, combining currencies if needed.
+   - Exactly where to book (program website or phone).
+   - A reminder: confirm the award is live on the program's website BEFORE transferring points. Transfers are one way, and cached data can be out of date.
+3. Save the full results to a CSV and a short summary file, named with the route and today's date (e.g., IND-LHR_2026-11-27.csv).
+4. Report the API calls used.
+
+## Optional: daily script
+Offer to turn this into a script I can rerun daily that:
+- Reuses my settings above.
+- Compares each run to the previous one.
+- Alerts me (using my alert method) only when something meets my alert-worthy rule.
+- Stays within the call budget.</pre>
+    </div>
+  </section>
+
+  <section class="mm-section" id="mm-not-found-rebranded-or-skipped">
+    <h2>Not found, rebranded, or skipped</h2>
+    <div class="mm-static">
+      <table>
+        <caption>Tools that were rebranded, verified under another name, or skipped</caption>
+        <thead><tr><th scope="col">Name</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Going</td><td>Rebrand. This is the current name of Scott&#x27;s Cheap Flights.</td></tr>
+<tr><td>Awayz</td><td>Still live, now branded Awayz by Odynn. Official prices did not render; do not publish a number yet.</td></tr>
+<tr><td>Rooms.aero</td><td>Verified. It is the seats.aero hotel product, included with seats.aero Pro.</td></tr>
+<tr><td>AwardLogic</td><td>Verified at awardlogic.com. Official site does not publish prices; figures above are from Point Hacks (updated Oct 7, 2026).</td></tr>
+<tr><td>Pointhound</td><td>Verified (also styled Point Hound). Search is free; Premium is the digest.</td></tr>
+<tr><td>HotelPoints</td><td>No current hotel-award product by this name was found in Nov 2026 searches.</td></tr>
+<tr><td>Stay Well</td><td>No current product by this name was found. StayWithPoints is the closest hotel-watch tool.</td></tr>
+<tr><td>Kayak</td><td>Skipped. Cash-fare search, not an award or points tool.</td></tr>
+<tr><td>The Points app</td><td>Not separately identified as a distinct current product beyond the trackers already listed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mm-section" id="mm-sources">
+    <h2>Sources</h2>
+    <p>Preferred source for each row is the vendor's own pricing, membership, help, or developer page. Where that page would not render a number, the gap is labeled and a dated secondary source is linked only as context. Source links were status-checked on Nov 14, 2026. seats.aero/register returned 403 to an automated HEAD request but loaded and showed $12.99/$109.99 via a full page fetch. rooms.aero/search returned 405 to HEAD; the docs links above returned 200.</p>
+    <div class="mm-link-cards">
+      <a class="mm-link-card" href="https://developers.seats.aero/reference/getting-started-p" target="_blank" rel="noopener noreferrer"><strong>seats.aero Partner API</strong><span>developers.seats.aero</span></a>
+<a class="mm-link-card" href="https://www.pointsyeah.com/developers/getting-started" target="_blank" rel="noopener noreferrer"><strong>PointsYeah API</strong><span>pointsyeah.com</span></a>
+<a class="mm-link-card" href="https://www.awardtool.com/enterprise-api" target="_blank" rel="noopener noreferrer"><strong>AwardTool enterprise API</strong><span>awardtool.com</span></a>
+<a class="mm-link-card" href="https://awardtravelfinder.com/enterprise-api" target="_blank" rel="noopener noreferrer"><strong>Award Travel Finder API</strong><span>awardtravelfinder.com</span></a>
+<a class="mm-link-card" href="https://awardsecrets.com/pricing.html" target="_blank" rel="noopener noreferrer"><strong>AwardSecrets pricing</strong><span>awardsecrets.com</span></a>
+<a class="mm-link-card" href="https://awardwallet.com/api/main" target="_blank" rel="noopener noreferrer"><strong>AwardWallet APIs</strong><span>awardwallet.com</span></a>
+    </div>
+    <div class="mm-callout mm-callout-info">
+      <p class="mm-callout-lead">Pricing checked Nov 2026; confirm on each site before publishing.</p>
+      <p>Checked Nov 14, 2026. Promotions, app-store billing, and unpublished commercial quotes can change the number you actually pay.</p>
+    </div>
+  </section>
+  <div class="zach-disc">&#128018; <strong>Monkey Miles tip:</strong> Most of these tools offer a free tier or trial. Test the free version on a real award search before paying for a subscription.</div>
+  <div class="disc">Prices and API access are as published by each company and can change without notice. Always verify on the provider&#39;s site before subscribing. Monkey Miles may earn a commission from some links.</div>
+</div><!-- /.mm-panel -->
+</div>
+  </main>
+  <script>
+(function () {
+  "use strict";
+
+  function boot() {
+    var roots = document.querySelectorAll(".mm-points-tools:not([data-mm-ready])");
+    for (var i = 0; i < roots.length; i++) init(roots[i]);
+  }
+
+  function init(root) {
+    root.setAttribute("data-mm-ready", "1");
+    var search = root.querySelector("[data-mm-search]");
+    var cat = root.querySelector("[data-mm-cat]");
+    var api = root.querySelector("[data-mm-api]");
+    var tbody = root.querySelector("[data-mm-tbody]");
+    var showing = root.querySelector("[data-mm-showing]");
+    var empty = root.querySelector("[data-mm-empty]");
+    var pick = root.querySelector("[data-mm-pick]");
+    var detail = root.querySelector("[data-mm-detail]");
+    var total = root.getAttribute("data-total") || "29";
+    var sortValue = "Name";
+    var buttons = root.querySelectorAll("[data-mm-sort] button");
+
+    function currentSort() { return sortValue; }
+
+    function apply() {
+      var q = (search && search.value ? search.value : "").toLowerCase();
+      var catVal = cat ? cat.value : "All";
+      var apiVal = api ? api.value : "All";
+      var sort = currentSort();
+      var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr[data-name]"));
+      var visible = [];
+      for (var i = 0; i < rows.length; i++) {
+        var tr = rows[i];
+        var ok = true;
+        if (q && (tr.getAttribute("data-search") || "").indexOf(q) === -1) ok = false;
+        if (ok && catVal !== "All") {
+          var cats = (tr.getAttribute("data-cats") || "").split("|");
+          if (cats.indexOf(catVal) === -1) ok = false;
+        }
+        if (ok && apiVal !== "All" && tr.getAttribute("data-api") !== apiVal) ok = false;
+        tr.hidden = !ok;
+        if (ok) visible.push(tr);
+      }
+      function byName(a, b) {
+        return (a.getAttribute("data-name") || "").localeCompare(b.getAttribute("data-name") || "");
+      }
+      if (sort === "Name") {
+        visible.sort(byName);
+      } else if (sort === "Category") {
+        visible.sort(function (a, b) {
+          return (a.getAttribute("data-cat0") || "").localeCompare(b.getAttribute("data-cat0") || "") || byName(a, b);
+        });
+      } else if (sort === "API") {
+        visible.sort(function (a, b) {
+          return (a.getAttribute("data-api") || "").localeCompare(b.getAttribute("data-api") || "") || byName(a, b);
+        });
+      } else if (sort === "Has a gap") {
+        visible.sort(function (a, b) {
+          return (Number(a.getAttribute("data-gap")) - Number(b.getAttribute("data-gap"))) || byName(a, b);
+        });
+      }
+      for (var j = 0; j < visible.length; j++) tbody.appendChild(visible[j]);
+      var hidden = rows.filter(function (tr) { return tr.hidden; });
+      hidden.sort(byName);
+      for (var k = 0; k < hidden.length; k++) tbody.appendChild(hidden[k]);
+      if (empty) {
+        empty.hidden = visible.length !== 0;
+        if (empty.hidden === false) tbody.appendChild(empty);
+      }
+      if (showing) showing.textContent = "Showing " + visible.length + " of " + total + ".";
+    }
+
+    if (search) search.addEventListener("input", apply);
+    if (cat) cat.addEventListener("change", apply);
+    if (api) api.addEventListener("change", apply);
+    for (var b = 0; b < buttons.length; b++) {
+      buttons[b].addEventListener("click", function (ev) {
+        var btn = ev.currentTarget;
+        sortValue = btn.getAttribute("data-sort") || "Name";
+        for (var n = 0; n < buttons.length; n++) {
+          buttons[n].setAttribute("aria-pressed", buttons[n] === btn ? "true" : "false");
+        }
+        apply();
+      });
+    }
+
+    if (pick && detail) {
+      var details = {};
+      var blocks = root.querySelectorAll("[data-mm-detail-src]");
+      for (var d = 0; d < blocks.length; d++) {
+        details[blocks[d].getAttribute("data-mm-detail-src")] = blocks[d].innerHTML;
+      }
+      pick.addEventListener("change", function () {
+        var html = details[pick.value];
+        if (html) detail.innerHTML = html;
+      });
+    }
+
+    apply();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+<script>
+// Newsletter link: opens in a new tab even when embedded in the WordPress iframe (same as the hub)
+var NL_URL='https://magic.beehiiv.com/v1/b82b40b7-7dcb-4c8b-9ca5-6b52bd1674e7';
+function openNl(e){
+  var framed=false;
+  try{ framed=window.self!==window.top; }catch(err){ framed=true; }
+  if(!framed) return true;
+  var w=null;
+  try{ w=window.open(NL_URL,'_blank'); }catch(err2){ w=null; }
+  if(e&&e.preventDefault) e.preventDefault();
+  if(w){ try{ w.opener=null; }catch(err3){} return false; }
+  try{ window.top.location.href=NL_URL; }catch(err4){ window.location.href=NL_URL; }
+  return false;
+}
+// Copy-paste prompt button (falls back to selecting the text if the browser blocks clipboard access in the iframe)
+(function(){
+  var btn=document.querySelector('[data-mm-copy]');
+  var pre=document.querySelector('[data-mm-prompt]');
+  if(!btn||!pre) return;
+  function done(msg){ btn.textContent=msg; btn.classList.add('done'); setTimeout(function(){ btn.textContent='Copy prompt'; btn.classList.remove('done'); },2200); }
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=pre.textContent; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    if(ok){ done('Copied!'); return; }
+    var r=document.createRange(); r.selectNodeContents(pre); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    btn.textContent='Selected, press Ctrl/Cmd+C';
+  }
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(pre.textContent).then(function(){ done('Copied!'); },fallback);
+    } else { fallback(); }
+  });
+})();
+// Iframe auto-resize. Uses its own key (mmtools) so it never collides with the hub on the same page.
+// WORDPRESS LISTENER - paste alongside your iframe tag (give the iframe id="mm-tools-frame"):
+//   window.addEventListener('message',function(e){
+//     if(e.data&&e.data.mmtools&&e.data.height){
+//       var f=document.getElementById('mm-tools-frame');
+//       if(f) f.height=e.data.height+20;
+//     }
+//   });
+setInterval(function(){
+  try{
+    if(window.self!==window.top){
+      window.parent.postMessage({mmtools:true,height:document.body.scrollHeight},'*');
+    }
+  }catch(e){}
+},500);
+</script>
+</body>
+</html>
